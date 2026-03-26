@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - MindCare</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e3f2fd, #f8fbff); color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+    .top-bar { background-color: #1976d2; color: white; padding: 18px; font-size: 22px; font-weight: bold; text-align: center; position: relative; }
+    .home-btn { position: absolute; top: 12px; left: 20px; background-color: white; color: #1976d2 !important; padding: 6px 14px; border-radius: 25px; font-weight: bold; font-size: 14px; text-decoration: none; transition: all 0.3s ease; }
+    .home-btn:hover { background-color: #e3f2fd; transform: translateY(-2px); }
+    .lang-select { position: absolute; top: 12px; right: 20px; padding: 6px 12px; border-radius: 20px; border: 2px solid #1976d2; background: white; font-weight: bold; cursor: pointer; }
+
+    .signup-container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 30px; }
+    .signup-box { background: white; padding: 40px 35px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); max-width: 420px; width: 100%; text-align: center; }
+    .signup-box h2 { margin-bottom: 25px; color: #0d47a1; }
+    .signup-box input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; transition: border-color 0.3s; }
+    .signup-box input:focus { border-color: #1976d2; outline: none; }
+    .signup-btn { background-color: #1976d2; color: white; border: none; padding: 12px 24px; width: 100%; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; margin-top: 10px; }
+    .signup-btn:hover { background-color: #0d47a1; box-shadow: 0 4px 12px rgba(25,118,210,0.3); transform: translateY(-2px); }
+
+    .login-link { margin-top: 22px; font-size: 16px; color: #333; }
+    .login-link a { color: #1976d2; font-weight: bold; text-decoration: none; }
+    .login-link a:hover { text-decoration: underline; color: #0a2a6b; }
+
+    footer { background-color: #ffffff; border-top: 1px solid #ddd; padding: 20px 40px; font-size: 14px; color: #555; text-align: center; }
+    footer a { color: #0077b6; text-decoration: none; margin: 0 10px; transition: color 0.3s; }
+    footer a:hover { text-decoration: underline; color: #005f91; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span>SIGN UP</span>
+<a href="FinalHomePage.HTML" class="home-btn">🏠 Home</a>
+    <select class="lang-select" id="languageSelect">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option>
+      <option value="ks">کشميري</option>
+    </select>
+  </div>
+
+  <!-- Signup Form -->
+  <div class="signup-container">
+    <div class="signup-box">
+      <h2>Create Your Account</h2>
+      <form id="signupForm">
+        <input type="text" id="fullName" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <button type="submit" class="signup-btn">Sign Up</button>
+      </form>
+
+      <div class="login-link">
+        Already have an account? <a href="FinalLogin.html">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div>&copy; 2025 Guardians of Clipboard. All rights reserved.</div>
+    <div>
+      <a href="https://jk.gov.in/jammukashmir/privacy-policy/">Privacy Policy</a>
+      <a href="https://jk.gov.in/jammukashmir/copyright-policy/">Terms of Use</a>
+      <a href="https://home.jk.gov.in/contactlist.html">Email</a>
+      <a href="https://jk.gov.in/jammukashmir/contact-us/">Contact Us</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      const userData = { fullName, email, password };
+      localStorage.setItem("userAccount", JSON.stringify(userData));
+
+      alert("Account created successfully! You can now log in.");
+      window.location.href = "FinalLogin.html";
+    });
+  </script>
+
+</body>
+</html>

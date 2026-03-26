@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title data-translate="title">Booking - MindCare</title>
+<style>
+  /* Global Styles */
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background: linear-gradient(135deg, #cce7ff 0%, #f0f9ff 100%);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before, body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    z-index: 0;
+  }
+
+  body::before {
+    width: 500px;
+    height: 500px;
+    background: #1976d2;
+    top: -150px;
+    left: -150px;
+  }
+
+  body::after {
+    width: 700px;
+    height: 700px;
+    background: #0d47a1;
+    bottom: -200px;
+    right: -200px;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* Top Bar */
+  .top-bar {
+    background-image: url('https://images.pexels.com/photos/4101143/pexels-photo-4101143.jpeg');
+    background-size: cover;
+    background-position: center;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    border-bottom: 2px solid #ccc;
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-btn {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    background-color: #1976d2;
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    z-index: 2;
+  }
+  .home-btn:hover { background-color: #0d47a1; box-shadow: 0 4px 12px rgba(25,118,210,0.4); transform: translateY(-2px); }
+
+  .lang-select {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 2px solid #1976d2;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  /* Form */
+  .form-container {
+    max-width: 500px;
+    margin: 50px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .form-container h2 { text-align: center; margin-bottom: 20px; color: #0d47a1; }
+  .form-container input, .form-container select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .time-slot-container { margin-bottom: 20px; width: 100%; }
+  .time-slot-container h3 { font-size: 16px; margin-bottom: 10px; color: #0d47a1; }
+  .time-slot-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .time-slot {
+    flex: 1;
+    min-width: 80px;
+    text-align: center;
+    padding: 10px;
+    margin: 0 5px;
+    background-color: #e3f2fd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border: 2px solid transparent;
+  }
+  .time-slot:hover { background-color: #bbdefb; }
+  .time-slot.selected { border-color: #1976d2; background-color: #bbdefb; }
+
+  button {
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  button:hover { background-color: #0d47a1; }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 3;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+  }
+  .modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  /* Footer */
+  footer {
+    background-color: #ffffff;
+    border-top: 1px solid #ddd;
+    font-size: 14px;
+    color: #555;
+    padding: 25px 40px;
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+  }
+  .footer-left { margin-bottom: 10px; }
+  .footer-links a {
+    color: #0077b6;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { text-decoration: underline; color: #005f91; }
+  .footer-bottom { font-style: italic; color: #666; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .time-slot-options { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span data-translate="booking_title">BOOK A SESSION</span>
+<a href="FinalHomePage.HTML" class="home-btn" data-translate="home_btn">🏠 Home</a>
+    <select class="lang-select" id="languageSelect">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option>
+      <option value="ks">کشميري</option>
+    </select>
+  </div>
+
+  <div class="form-container">
+    <h2 data-translate="form_title">Schedule Your Session</h2>
+    <input type="text" id="name" placeholder="Enter your name" data-translate-placeholder="name_placeholder">
+    <input type="date" id="date" data-translate-placeholder="date_placeholder">
+
+    <div class="time-slot-container">
+      <h3 data-translate="time_slot_title">Select Time Slot</h3>
+      <div class="time-slot-options">
+        <div class="time-slot" onclick="selectSlot(this)" data-translate="morning_slot">Morning</div>
+        <div class="time-slot" onclick="selectSlot(this)" data-translate="afternoon_slot">Afternoon</div>
+        <div class="time-slot" onclick="selectSlot(this)" data-translate="evening_slot">Evening</div>
+      </div>
+    </div>
+
+    <select id="mode">
+      <option value="" disabled selected data-translate="select_mode">Select Mode</option>
+      <option value="Online" data-translate="online_option">Online</option>
+      <option value="Offline" data-translate="offline_option">Offline</option>
+    </select>
+    <button onclick="submitForm()" data-translate="book_btn">Book Appointment</button>
+  </div>
+
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <h2 data-translate="success_title">✅ Booking Successful</h2>
+      <p data-translate="success_text">Your session has been booked successfully!</p>
+      <button onclick="closeModal()" data-translate="close_btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Correct Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-left" data-translate="footer_copy">
+          &copy; 2025 Guardians of Clipboard. All rights reserved.
+        </div>
+        <div class="footer-links">
+          <a href="#" data-translate="footer_about">About</a>
+          <a href="https://jk.gov.in/jammukashmir/privacy-policy/" data-translate="footer_privacy">Privacy Policy</a>
+          <a href="https://jk.gov.in/jammukashmir/copyright-policy/" data-translate="footer_terms">Terms</a>
+          <a href="https://jk.gov.in/jammukashmir/contact-us/" data-translate="footer_contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom" data-translate="footer_disclaimer">
+        If you are in crisis or need immediate support, please reach out to your local mental health services or call a crisis line.
+      </div>
+    </div>
+  </footer>
+
+<script>
+  let selectedSlot = null;
+
+  function selectSlot(element) {
+    document.querySelectorAll(".time-slot").forEach(slot => slot.classList.remove("selected"));
+    element.classList.add("selected");
+    selectedSlot = element.textContent;
+  }
+
+  function submitForm() {
+    let name = document.getElementById("name").value.trim();
+    let date = document.getElementById("date").value;
+    let mode = document.getElementById("mode").value;
+    if (!name || !date || !mode || !selectedSlot) { alert(translations[currentLang].fill_all); return; }
+    let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+    bookings.push({ name, date, slot: selectedSlot, mode, time: new Date().toLocaleString() });
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+    document.getElementById("successModal").style.display = "flex";
+    document.getElementById("name").value = "";
+    document.getElementById("date").value = "";
+    document.getElementById("mode").value = "";
+    document.querySelectorAll(".time-slot").forEach(slot => slot.classList.remove("selected"));
+    selectedSlot = null;
+  }
+
+  function closeModal() { document.getElementById("successModal").style.display = "none"; }
+
+  const translations = {
+    en: { title:"Booking - MindCare", booking_title:"BOOK A SESSION", home_btn:"🏠 Home", form_title:"Schedule Your Session",
+      name_placeholder:"Enter your name", date_placeholder:"Select a date", time_slot_title:"Select Time Slot",
+      morning_slot:"Morning", afternoon_slot:"Afternoon", evening_slot:"Evening", select_mode:"Select Mode",
+      online_option:"Online", offline_option:"Offline", book_btn:"Book Appointment", success_title:"✅ Booking Successful",
+      success_text:"Your session has been booked successfully!", close_btn:"Close", fill_all:"Please fill all fields and select a time slot.",
+      footer_copy:"&copy; 2025 Guardians of Clipboard. All rights reserved.", footer_about:"About", footer_privacy:"Privacy Policy",
+      footer_terms:"Terms", footer_contact:"Contact", footer_disclaimer:"If you are in crisis or need immediate support, please reach out to your local mental health services or call a crisis line."
+    },
+    hi: { title:"बुकिंग - माइंडकेयर", booking_title:"सत्र बुक करें", home_btn:"🏠 मुख्य पृष्ठ", form_title:"अपना सत्र शेड्यूल करें",
+      name_placeholder:"अपना नाम दर्ज करें", date_placeholder:"दिनांक चुनें", time_slot_title:"समय स्लॉट चुनें",
+      morning_slot:"सुबह", afternoon_slot:"दोपहर", evening_slot:"शाम", select_mode:"मोड चुनें", online_option:"ऑनलाइन",
+      offline_option:"ऑफ़लाइन", book_btn:"बुकिंग करें", success_title:"✅ बुकिंग सफल", success_text:"आपका सत्र सफलतापूर्वक बुक किया गया है!",
+      close_btn:"बंद करें", fill_all:"कृपया सभी फ़ील्ड भरें और समय स्लॉट चुनें।", footer_copy:"© 2025 गार्डियंस ऑफ क्लिपबोर्ड। सभी अधिकार सुरक्षित।",
+      footer_about:"परिचय", footer_privacy:"गोपनीयता नीति", footer_terms:"नियम", footer_contact:"संपर्क करें",
+      footer_disclaimer:"यदि आप संकट में हैं या तुरंत सहायता की आवश्यकता है, तो कृपया स्थानीय मानसिक स्वास्थ्य सेवाओं से संपर्क करें।"
+    },
+    mr: { title:"बुकिंग - माईंडकेअर", booking_title:"सत्र बुक करा", home_btn:"🏠 मुख्य पृष्ठ", form_title:"आपले सत्र ठरवा",
+      name_placeholder:"आपले नाव टाका", date_placeholder:"दिनांक निवडा", time_slot_title:"वेळ स्लॉट निवडा",
+      morning_slot:"सकाळ", afternoon_slot:"दुपारी", evening_slot:"संध्याकाळ", select_mode:"मोड निवडा", online_option:"ऑनलाइन",
+      offline_option:"ऑफलाइन", book_btn:"बुक करा", success_title:"✅ बुकिंग यशस्वी", success_text:"आपले सत्र यशस्वीरीत्या बुक झाले आहे!",
+      close_btn:"बंद करा", fill_all:"कृपया सर्व फील्ड भरा आणि वेळ स्लॉट निवडा.", footer_copy:"© 2025 गार्डियन्स ऑफ क्लिपबोर्ड. सर्व हक्क राखीव.",
+      footer_about:"बद्दल", footer_privacy:"गोपनीयता धोरण", footer_terms:"अटी", footer_contact:"संपर्क",
+      footer_disclaimer:"जर तुम्ही संकटात असाल किंवा तात्काळ मदतीची आवश्यकता असेल तर कृपया स्थानिक मानसिक आरोग्य सेवांशी संपर्क साधा."
+    },
+    ks: { title:"بکنگ - مائنڈ کیئر", booking_title:"سیشن بک کریں", home_btn:"🏠 ہوم", form_title:"اپنا سیشن شیڈول کریں",
+      name_placeholder:"اپنا نام درج کریں", date_placeholder:"تاریخ منتخب کریں", time_slot_title:"وقت کا انتخاب کریں",
+      morning_slot:"صبح", afternoon_slot:"دوپہر", evening_slot:"شام", select_mode:"موڈ منتخب کریں", online_option:"آن لائن",
+      offline_option:"آف لائن", book_btn:"بک کریں", success_title:"✅ بکنگ کامیاب", success_text:"آپ کا سیشن کامیابی سے بک ہوگیا ہے!",
+      close_btn:"بند کریں", fill_all:"براہ کرم تمام فیلڈز پُر کریں اور وقت منتخب کریں۔", footer_copy:"تمام حقوق محفوظ ہیں۔",
+      footer_about:"باریس", footer_privacy:"رازداری پالیسی", footer_terms:"شرائط", footer_contact:"رابطہ",
+      footer_disclaimer:"اگر توہندہ سنگت مشکل چھ یا فوری مدد ضرورت چھ، مقامی ذہنی صحت خدمات سانہ رابطہ کرو۔"
+    }
+  };
+
+  let currentLang = localStorage.getItem('selectedLang') || 'en';
+  const langSelect = document.getElementById('languageSelect');
+  langSelect.value = currentLang;
+
+  function updateLanguage(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-translate]').forEach(el => {
+      const key = el.getAttribute('data-translate');
+      if(translations[lang][key]) el.innerHTML = translations[lang][key];
+    });
+    document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-translate-placeholder');
+      if(translations[lang][key]) el.placeholder = translations[lang][key];
+    });
+    document.title = translations[lang].title;
+  }
+
+  updateLanguage(currentLang);
+  langSelect.addEventListener('change', function() {
+    localStorage.setItem('selectedLang', this.value);
+    updateLanguage(this.value);
+  });
+</script>
+
+</body>
+</html>

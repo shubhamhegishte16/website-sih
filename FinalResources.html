@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title data-translate="title">Resources - MindCare</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Top Banner */
+    .top-bar {
+      background-image: url('https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg');
+      background-size: cover;
+      background-position: center;
+      height: 220px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+      border-bottom: 2px solid #ccc;
+      position: relative;
+    }
+
+    /* Home Button */
+    .home-btn {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      background-color: #1976d2;
+      color: white !important;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .home-btn:hover {
+      background-color: #0d47a1;
+      box-shadow: 0 4px 12px rgba(25,118,210,0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Language Selector */
+    .lang-select {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 2px solid #1976d2;
+      background: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+      background: linear-gradient(135deg, #e3f2fd, #f8fbff);
+    }
+    .hero h1 {
+      font-size: 42px;
+      color: #0d47a1;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #555;
+    }
+
+    /* Resources Section */
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 60px 30px;
+      background-color: #fff;
+    }
+    .resource-card {
+      background: #f9f9f9;
+      padding: 0 0 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      text-align: center;
+      overflow: hidden;
+    }
+    .resource-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 15px;
+    }
+    .resource-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,119,182,0.2);
+    }
+    .resource-card h3 {
+      color: #0077b6;
+      margin-bottom: 12px;
+    }
+    .resource-card p {
+      color: #555;
+      margin-bottom: 15px;
+      padding: 0 10px;
+    }
+    .resource-card a {
+      display: inline-block;
+      text-decoration: none;
+      background-color: #1976d2;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .resource-card a:hover {
+      background-color: #0d47a1;
+      box-shadow: 0 4px 12px rgba(25,118,210,0.4);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #ffffff;
+      border-top: 1px solid #ddd;
+      padding: 25px 40px;
+      font-size: 14px;
+      color: #555;
+      text-align: center;
+    }
+    footer a {
+      color: #0077b6;
+      text-decoration: none;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    footer a:hover {
+      text-decoration: underline;
+      color: #005f91;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 32px;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+      .top-bar {
+        font-size: 20px;
+        padding: 20px;
+        height: auto;
+      }
+      .home-btn {
+        top: 10px;
+        left: 10px;
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Banner -->
+  <div class="top-bar">
+    <span data-translate="resources">RESOURCES</span>
+<a href="FinalHomePage.HTML" class="home-btn" data-translate="home_btn">🏠 Home</a>
+    <select class="lang-select" id="languageSelect">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option>
+      <option value="ks">کشميري</option>
+    </select>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 data-translate="hero_title">Explore Helpful Resources</h1>
+    <p data-translate="hero_text">
+      Access articles, guides, and tools designed to support your mental and emotional well-being.
+      Learn at your own pace and find trustworthy resources curated for students.
+    </p>
+  </section>
+
+  <!-- Resources Section -->
+  <section class="resources">
+    <div class="resource-card">
+      <img src="https://images.pexels.com/photos/3823488/pexels-photo-3823488.jpeg" alt="Reading articles">
+      <h3 data-translate="articles_title">📖 Articles</h3>
+      <p data-translate="articles_text">Read expert-written articles on stress, anxiety, and student life balance.</p>
+      <a href="FinalArticle.html" data-translate="articles_btn">Read More</a>
+    </div>
+    <div class="resource-card">
+      <img src="https://images.unsplash.com/photo-1556761175-129418cb2dfe?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Microphone symbolizing podcast">
+      <h3 data-translate="podcasts_title">🎙 Podcasts</h3>
+      <p data-translate="podcasts_text">Listen to inspiring stories and expert advice on mental wellness.</p>
+      <a href="FinalPodcast.html" data-translate="podcasts_btn">Listen</a>
+    </div>
+    <div class="resource-card">
+      <img src="https://images.pexels.com/photos/5022805/pexels-photo-5022805.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260">
+      <h3 data-translate="videos_title">📹 Videos</h3>
+      <p data-translate="videos_text">Watch motivational talks and guided relaxation sessions.</p>
+      <a href="FinalVideo.html" data-translate="videos_btn">Watch</a>
+    </div>
+    <div class="resource-card">
+      <img src="https://images.unsplash.com/photo-1627793741864-1a9ec3ef2ba0?q=80&w=1129&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Self-help tools and journal setup">
+      <h3 data-translate="selfhelp_title">🛠 Self-Help Tools</h3>
+      <p data-translate="selfhelp_text">Use practical worksheets and exercises for daily self-care.</p>
+      <a href="FinalSelfhelp.html" data-translate="selfhelp_btn">Explore</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div style="margin-bottom: 10px;">
+      &copy; 2025 Guardians of Clipboard. <span data-translate="all_rights">All rights reserved.</span>
+    </div>
+    <div>
+      <a href="https://jk.gov.in/jammukashmir/privacy-policy/" data-translate="privacy_policy">Privacy Policy</a>
+      <a href="https://jk.gov.in/jammukashmir/copyright-policy/" data-translate="terms_of_use">Terms of Use</a>
+      <a href="https://home.jk.gov.in/contactlist.html" data-translate="email">Email</a>
+      <a href="https://jk.gov.in/jammukashmir/contact-us/" data-translate="contact_us">Contact Us</a>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Resources - MindCare",
+        resources: "RESOURCES",
+        home_btn: "🏠 Home",
+        hero_title: "Explore Helpful Resources",
+        hero_text: "Access articles, guides, and tools designed to support your mental and emotional well-being. Learn at your own pace and find trustworthy resources curated for students.",
+        articles_title: "📖 Articles",
+        articles_text: "Read expert-written articles on stress, anxiety, and student life balance.",
+        articles_btn: "Read More",
+        podcasts_title: "🎙 Podcasts",
+        podcasts_text: "Listen to inspiring stories and expert advice on mental wellness.",
+        podcasts_btn: "Listen",
+        videos_title: "📹 Videos",
+        videos_text: "Watch motivational talks and guided relaxation sessions.",
+        videos_btn: "Watch",
+        selfhelp_title: "🛠 Self-Help Tools",
+        selfhelp_text: "Use practical worksheets and exercises for daily self-care.",
+        selfhelp_btn: "Explore",
+        all_rights: "All rights reserved.",
+        privacy_policy: "Privacy Policy",
+        terms_of_use: "Terms of Use",
+        email: "Email",
+        contact_us: "Contact Us"
+      },
+      hi: {
+        title: "संसाधन - माइंडकेयर",
+        resources: "संसाधन",
+        home_btn: "🏠 होम",
+        hero_title: "सहायक संसाधनों का अन्वेषण करें",
+        hero_text: "लेख, मार्गदर्शिकाएँ और उपकरणों तक पहुँचें जो आपके मानसिक और भावनात्मक कल्याण का समर्थन करते हैं। अपनी गति से सीखें और छात्रों के लिए विश्वसनीय संसाधनों को खोजें।",
+        articles_title: "📖 लेख",
+        articles_text: "तनाव, चिंता और छात्र जीवन संतुलन पर विशेषज्ञ द्वारा लिखित लेख पढ़ें।",
+        articles_btn: "अधिक पढ़ें",
+        podcasts_title: "🎙 पॉडकास्ट",
+        podcasts_text: "प्रेरणादायक कहानियों और मानसिक स्वास्थ्य पर विशेषज्ञ सलाह सुनें।",
+        podcasts_btn: "सुनें",
+        videos_title: "📹 वीडियो",
+        videos_text: "प्रेरक वार्ता और मार्गदर्शित विश्राम सत्र देखें।",
+        videos_btn: "देखें",
+        selfhelp_title: "🛠 स्व-सहायता उपकरण",
+        selfhelp_text: "दैनिक आत्म-देखभाल के लिए व्यावहारिक वर्कशीट और अभ्यास का उपयोग करें।",
+        selfhelp_btn: "अन्वेषण करें",
+        all_rights: "सर्वाधिकार सुरक्षित।",
+        privacy_policy: "गोपनीयता नीति",
+        terms_of_use: "उपयोग की शर्तें",
+        email: "ईमेल",
+        contact_us: "संपर्क करें"
+      },
+      mr: {
+        title: "संसाधने - मायंडकेअर",
+        resources: "संसाधने",
+        home_btn: "🏠 होम",
+        hero_title: "सहायक संसाधने एक्सप्लोर करा",
+        hero_text: "लेख, मार्गदर्शिका आणि साधनांपर्यंत प्रवेश करा जे तुमच्या मानसिक आणि भावनिक आरोग्याला समर्थन करतात. आपल्या गतीने शिका आणि विद्यार्थ्यांसाठी विश्वसनीय संसाधने शोधा.",
+        articles_title: "📖 लेख",
+        articles_text: "तणाव, चिंता आणि विद्यार्थ्यांचे जीवन संतुलन यावर तज्ज्ञांनी लिहिलेले लेख वाचा.",
+        articles_btn: "अधिक वाचा",
+        podcasts_title: "🎙 पॉडकास्ट",
+        podcasts_text: "प्रेरणादायक कथा आणि मानसिक आरोग्यावरील तज्ज्ञांचा सल्ला ऐका.",
+        podcasts_btn: "ऐका",
+        videos_title: "📹 व्हिडिओ",
+        videos_text: "प्रेरक संभाषणे आणि मार्गदर्शित विश्रांती सत्र पहा.",
+        videos_btn: "पहा",
+        selfhelp_title: "🛠 स्व-सहाय्य साधने",
+        selfhelp_text: "दररोज आत्म-देखभालीसाठी व्यावहारिक वर्कशीट आणि सराव वापरा.",
+        selfhelp_btn: "अन्वेषण करा",
+        all_rights: "सर्व हक्क राखीव.",
+        privacy_policy: "गोपनीयता धोरण",
+        terms_of_use: "वापराच्या अटी",
+        email: "ईमेल",
+        contact_us: "संपर्क"
+      },
+      ks: {
+        title: "وسائل - مائنڈ کیئر",
+        resources: "وسائل",
+        home_btn: "🏠 ہوم",
+        hero_title: "مددگار وسائل تلاش کریں",
+        hero_text: "مضامین، رہنما خطوط اور ٹولز تک رسائی حاصل کریں جو آپ کی ذہنی اور جذباتی بھلائی کی حمایت کرتے ہیں۔ اپنی رفتار سے سیکھیں اور طلباء کے لیے معتبر وسائل تلاش کریں۔",
+        articles_title: "📖 مضامین",
+        articles_text: "تناؤ، فکر اور طلباء کی زندگی کے توازن پر ماہرین کے مضامین پڑھیں۔",
+        articles_btn: "مزید پڑھیں",
+        podcasts_title: "🎙 پوڈکاسٹ",
+        podcasts_text: "حوصلہ افزا کہانیاں اور ذہنی صحت پر ماہرین کی نصیحت سنیں۔",
+        podcasts_btn: "سنیں",
+        videos_title: "📹 ویڈیوز",
+        videos_text: "حوصلہ افزا تقریریں اور رہنمائی شدہ آرام کے سیشن دیکھیں۔",
+        videos_btn: "دیکھیں",
+        selfhelp_title: "🛠 خود مدد کے اوزار",
+        selfhelp_text: "روزانہ کی خود دیکھ بھال کے لیے عملی ورک شیٹس اور مشقیں استعمال کریں۔",
+        selfhelp_btn: "دریافت کریں",
+        all_rights: "تمام حقوق محفوظ ہیں۔",
+        privacy_policy: "پرائیویسی پالیسی",
+        terms_of_use: "استعمال کی شرائط",
+        email: "ای میل",
+        contact_us: "رابطہ کریں"
+      }
+    };
+
+    function updateLanguage(lang) {
+      document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      document.title = translations[lang]['title'];
+      localStorage.setItem('selectedLang', lang);
+    }
+
+    const savedLang = localStorage.getItem('selectedLang') || 'en';
+    document.getElementById('languageSelect').value = savedLang;
+    updateLanguage(savedLang);
+
+    document.getElementById('languageSelect').addEventListener('change', (e) => {
+      updateLanguage(e.target.value);
+    });
+  </script>
+
+</body>
+</html>

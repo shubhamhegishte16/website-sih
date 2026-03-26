@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title data-translate="title">Videos - MindCare</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f8; color: #333; line-height: 1.6; }
+    .top-bar { background-image: url('https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg'); background-size: cover; background-position: center; height: 220px; display: flex; justify-content: center; align-items: center; color: white; font-size: 28px; font-weight: bold; text-shadow: 2px 2px 6px rgba(0,0,0,0.7); border-bottom: 2px solid #ccc; position: relative; }
+    .home-btn { position: absolute; top: 15px; left: 20px; background-color: #1976d2; color: white !important; padding: 8px 16px; border-radius: 25px; font-weight: bold; font-size: 14px; text-decoration: none; transition: all 0.3s ease; }
+    .home-btn:hover { background-color: #0d47a1; box-shadow: 0 4px 12px rgba(25,118,210,0.4); transform: translateY(-2px); }
+    .lang-select { position: absolute; top: 15px; right: 20px; padding: 6px 12px; border-radius: 20px; border: 2px solid #1976d2; background: white; font-weight: bold; cursor: pointer; }
+    .hero { text-align: center; padding: 70px 20px; background: linear-gradient(135deg, #e3f2fd, #f8fbff); }
+    .hero h1 { font-size: 42px; color: #0d47a1; margin-bottom: 20px; }
+    .hero p { font-size: 18px; max-width: 700px; margin: 0 auto; color: #555; }
+    .resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; padding: 60px 30px; background-color: #fff; }
+    .resource-card { background: #f9f9f9; padding: 0 0 20px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: all 0.3s ease; text-align: center; overflow: hidden; }
+    .resource-card img { width: 100%; height: 150px; object-fit: cover; display: block; margin-bottom: 15px; }
+    .resource-card:hover { transform: translateY(-5px); box-shadow: 0 6px 18px rgba(0,119,182,0.2); }
+    .resource-card h3 { color: #0077b6; margin-bottom: 12px; }
+    .resource-card p { color: #555; margin-bottom: 15px; padding: 0 10px; }
+    .resource-card a { display: inline-block; text-decoration: none; background-color: #1976d2; color: white; padding: 10px 18px; border-radius: 25px; font-weight: bold; transition: all 0.3s ease; }
+    .resource-card a:hover { background-color: #0d47a1; box-shadow: 0 4px 12px rgba(25,118,210,0.4); }
+    footer { background-color: #ffffff; border-top: 1px solid #ddd; padding: 25px 40px; font-size: 14px; color: #555; text-align: center; }
+    @media (max-width: 768px) { .hero h1 { font-size: 32px; } .hero p { font-size: 16px; } .top-bar { font-size: 20px; height: auto; } .home-btn { top: 10px; left: 10px; padding: 6px 12px; font-size: 12px; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <span data-translate="videos">VIDEOS</span>
+    <a href="FinalResources.html" class="home-btn" data-translate="resources_btn">🛠 Resources</a>
+    <select class="lang-select" id="languageSelect">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option>
+      <option value="ks">کشميري</option>
+    </select>
+  </div>
+
+  <section class="hero">
+    <h1 data-translate="hero_title">📹 Wellness Videos</h1>
+    <p data-translate="hero_text">Watch motivational talks, guided relaxation sessions, and wellness tutorials to support your journey.</p>
+  </section>
+
+  <section class="resources">
+    <div class="resource-card">
+      <img src="https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg" alt="Motivation video">
+      <h3 data-translate="motivation_title">Motivation Boost</h3>
+      <p data-translate="motivation_text">Watch inspiring speeches to start your day with positivity.</p>
+      <a href="https://www.youtube.com/watch?v=kxDX0MnqN3c" data-translate="motivation_btn">Watch</a>
+    </div>
+    <div class="resource-card">
+      <img src="https://moon-retreats.com/wp-content/uploads/2022/04/article-yoga.jpg" alt="Yoga session">
+      <h3 data-translate="yoga_title">Yoga & Relaxation</h3>
+      <p data-translate="yoga_text">Guided yoga routines and relaxation exercises for students.</p>
+      <a href="https://www.youtube.com/watch?v=EvMTrP8eRvM" data-translate="yoga_btn">Watch</a>
+    </div>
+    <div class="resource-card">
+      <img src="https://media.istockphoto.com/id/846763670/photo/businessman-and-time-to-save-concept.webp?b=1&s=170667a&w=0&k=20&c=PmPLXcEZhgEXP464oYgVNnyW5C2LOCEQAtF1EI9CoGk=" alt="Time management">
+      <h3 data-translate="time_title">Time Management</h3>
+      <p data-translate="time_text">Learn effective techniques to manage time.</p>
+      <a href="https://www.youtube.com/watch?v=xgp6eELYY1M" data-translate="time_btn">Watch</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>&copy; 2025 Guardians of Clipboard. <span data-translate="all_rights">All rights reserved.</span></div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Videos - MindCare",
+        videos: "VIDEOS",
+        resources_btn: "🛠 Resources",
+        hero_title: "📹 Wellness Videos",
+        hero_text: "Watch motivational talks, guided relaxation sessions, and wellness tutorials to support your journey.",
+        motivation_title: "Motivation Boost",
+        motivation_text: "Watch inspiring speeches to start your day with positivity.",
+        motivation_btn: "Watch",
+        yoga_title: "Yoga & Relaxation",
+        yoga_text: "Guided yoga routines and relaxation exercises for students.",
+        yoga_btn: "Watch",
+        time_title: "Time Management",
+        time_text: "Learn effective techniques to manage time.",
+        time_btn: "Watch",
+        all_rights: "All rights reserved."
+      },
+      hi: {
+        title: "वीडियो - माइंडकेयर",
+        videos: "वीडियो",
+        resources_btn: "🛠 संसाधन",
+        hero_title: "📹 वेलनेस वीडियो",
+        hero_text: "प्रेरणादायक वार्ता, मार्गदर्शित विश्राम सत्र और वेलनेस ट्यूटोरियल देखें।",
+        motivation_title: "प्रेरणा बढ़ाएँ",
+        motivation_text: "अपने दिन की शुरुआत सकारात्मकता के साथ करें।",
+        motivation_btn: "देखें",
+        yoga_title: "योग और विश्राम",
+        yoga_text: "छात्रों के लिए मार्गदर्शित योग और विश्राम अभ्यास।",
+        yoga_btn: "देखें",
+        time_title: "समय प्रबंधन",
+        time_text: "समय प्रबंधन की प्रभावी तकनीकें सीखें।",
+        time_btn: "देखें",
+        all_rights: "सर्वाधिकार सुरक्षित।"
+      },
+      mr: {
+        title: "व्हिडिओ - मायंडकेअर",
+        videos: "व्हिडिओ",
+        resources_btn: "🛠 संसाधने",
+        hero_title: "📹 वेलनेस व्हिडिओ",
+        hero_text: "प्रेरणादायक भाषणे, मार्गदर्शित विश्रांती सत्र आणि वेलनेस ट्यूटोरियल पाहा.",
+        motivation_title: "प्रेरणा वाढवा",
+        motivation_text: "आपला दिवस सकारात्मकतेने सुरू करण्यासाठी प्रेरक भाषणे पाहा.",
+        motivation_btn: "पहा",
+        yoga_title: "योग आणि विश्रांती",
+        yoga_text: "विद्यार्थ्यांसाठी मार्गदर्शित योग आणि विश्रांतीचे व्यायाम.",
+        yoga_btn: "पहा",
+        time_title: "वेळ व्यवस्थापन",
+        time_text: "वेळ व्यवस्थापनाच्या प्रभावी तंत्रे शिका.",
+        time_btn: "पहा",
+        all_rights: "सर्व हक्क राखीव."
+      },
+      ks: {
+        title: "ویڈیوز - مائنڈ کیئر",
+        videos: "ویڈیوز",
+        resources_btn: "🛠 وسائل",
+        hero_title: "📹 ویلنز ویڈیوز",
+        hero_text: "حوصلہ افزا باتیں، رہنمائی والے آرام کے سیشن اور ویلنز ٹیوٹوریلز دیکھیں۔",
+        motivation_title: "حوصلہ افزائی",
+        motivation_text: "اپنے دن کا آغاز مثبت انداز میں کریں۔",
+        motivation_btn: "دیکھیں",
+        yoga_title: "یوگا اور آرام",
+        yoga_text: "طلبہ کے لیے رہنمائی والے یوگا اور آرام کے مشقیں۔",
+        yoga_btn: "دیکھیں",
+        time_title: "وقت کا انتظام",
+        time_text: "وقت کے مؤثر انتظام کی تکنیکیں سیکھیں۔",
+        time_btn: "دیکھیں",
+        all_rights: "تمام حقوق محفوظ ہیں۔"
+      }
+    };
+
+    function updateLanguage(lang) {
+      document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if(translations[lang][key]) el.innerHTML = translations[lang][key];
+      });
+      if(translations[lang]['title']) document.title = translations[lang]['title'];
+    }
+
+    const savedLang = localStorage.getItem('selectedLang') || 'en';
+    document.getElementById('languageSelect').value = savedLang;
+    updateLanguage(savedLang);
+
+    document.getElementById('languageSelect').addEventListener('change', function() {
+      const lang = this.value;
+      localStorage.setItem('selectedLang', lang);
+      updateLanguage(lang);
+    });
+  </script>
+
+</body>
+</html>

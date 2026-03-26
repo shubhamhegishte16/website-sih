@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title data-translate="title">Peer Forum - MindCare</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+
+    /* Top Banner */
+    .top-bar {
+      background-image: url('https://images.pexels.com/photos/3184423/pexels-photo-3184423.jpeg');
+      background-size: cover;
+      background-position: center;
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+      border-bottom: 2px solid #ccc;
+      position: relative;
+    }
+
+    .home-btn {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      background-color: #1976d2;
+      color: white !important;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .home-btn:hover {
+      background-color: #0d47a1;
+      box-shadow: 0 4px 12px rgba(25,118,210,0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Language Selector */
+    .lang-select {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 2px solid #1976d2;
+      background: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .forum-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    /* Karma + Badge Box */
+    .karma-box {
+      background: #e3f2fd;
+      padding: 15px 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .karma-box h2 {
+      color: #0d47a1;
+      margin: 0;
+    }
+    .karma-details {
+      text-align: right;
+    }
+    .karma-points {
+      background: white;
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      color: #0077b6;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+    .karma-badge {
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* Post Box */
+    .new-post-box {
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .new-post-box textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      font-size: 14px;
+      resize: none;
+      box-sizing: border-box;
+    }
+    .post-btn {
+      align-self: flex-end;
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .post-btn:hover {
+      background-color: #0d47a1;
+    }
+
+    /* Posts */
+    .post-card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .post-card h3 {
+      margin-top: 0;
+      color: #0077b6;
+    }
+    .vote-buttons {
+      margin-top: 10px;
+    }
+    .vote-buttons button {
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      margin-right: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .vote-buttons button:hover {
+      background-color: #0d47a1;
+    }
+
+    /* Leaderboard */
+    .leaderboard {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-top: 30px;
+    }
+    .leaderboard h3 {
+      margin-top: 0;
+      color: #0d47a1;
+    }
+    .leaderboard ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    footer {
+      background-color: #ffffff;
+      border-top: 1px solid #ddd;
+      padding: 25px 40px;
+      font-size: 14px;
+      color: #555;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .post-btn {
+        width: 100%;
+        align-self: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Banner -->
+  <div class="top-bar">
+    <span data-translate="peer_forum">PEER FORUM</span>
+<a href="FinalHomePage.HTML" class="home-btn" data-translate="home_btn">🏠 Home</a>
+    <select class="lang-select" id="languageSelect">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option>
+      <option value="ks">کشميري</option>
+    </select>
+  </div>
+
+  <div class="forum-container">
+
+    <!-- Karma Display -->
+    <div class="karma-box">
+      <h2 data-translate="your_karma">🌟 Your Karma</h2>
+      <div class="karma-details">
+        <div class="karma-points" id="karmaCount">120</div>
+        <div class="karma-badge" id="karmaBadge" data-translate="silver_supporter">🥈 Silver Supporter</div>
+      </div>
+    </div>
+
+    <!-- New Post Box -->
+    <div class="new-post-box">
+      <textarea id="newPostText" rows="3" placeholder="" data-translate-placeholder="new_post_placeholder"></textarea>
+      <button class="post-btn" onclick="addPost()" data-translate="post_btn">Post</button>
+    </div>
+
+    <!-- Posts Section -->
+    <div id="postsSection">
+      <div class="post-card">
+        <h3 data-translate="post1_title">Feeling anxious before exams 😔</h3>
+        <p data-translate="post1_content">Does anyone have tips for reducing exam stress? I panic before every test...</p>
+        <div class="vote-buttons">
+          <button onclick="addKarma(5)" data-translate="upvote_btn">👍 Upvote</button>
+          <button onclick="addKarma(2)" data-translate="comment_btn">💬 Comment</button>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <h3 data-translate="post2_title">How do you stay motivated?</h3>
+        <p data-translate="post2_content">I often start strong but lose motivation mid-semester. What works for you all?</p>
+        <div class="vote-buttons">
+          <button onclick="addKarma(5)" data-translate="upvote_btn">👍 Upvote</button>
+          <button onclick="addKarma(2)" data-translate="comment_btn">💬 Comment</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="leaderboard">
+      <h3 data-translate="top_contributors">🏆 Top Contributors</h3>
+      <ul>
+        <li>🥇 Alice — 320 pts</li>
+        <li>🥈 Rahul — 210 pts</li>
+        <li>🥉 Sara — 190 pts</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <div style="margin-bottom: 10px;">
+      &copy; 2025 Guardians of Clipboard. <span data-translate="all_rights">All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Peer Forum - MindCare",
+        peer_forum: "PEER FORUM",
+        home_btn: "🏠 Home",
+        your_karma: "🌟 Your Karma",
+        silver_supporter: "🥈 Silver Supporter",
+        gold_helper: "🥇 Gold Helper",
+        new_member: "🥉 New Member",
+        new_post_placeholder: "Share your thoughts or ask a question...",
+        post_btn: "Post",
+        post1_title: "Feeling anxious before exams 😔",
+        post1_content: "Does anyone have tips for reducing exam stress? I panic before every test...",
+        post2_title: "How do you stay motivated?",
+        post2_content: "I often start strong but lose motivation mid-semester. What works for you all?",
+        upvote_btn: "👍 Upvote",
+        comment_btn: "💬 Comment",
+        top_contributors: "🏆 Top Contributors",
+        all_rights: "All rights reserved."
+      },
+      hi: {
+        title: "पीयर फोरम - माइंडकेयर",
+        peer_forum: "पीयर फोरम",
+        home_btn: "🏠 होम",
+        your_karma: "🌟 आपका कर्मा",
+        silver_supporter: "🥈 सिल्वर सपोर्टर",
+        gold_helper: "🥇 गोल्ड हेल्पर",
+        new_member: "🥉 नया सदस्य",
+        new_post_placeholder: "अपने विचार साझा करें या प्रश्न पूछें...",
+        post_btn: "पोस्ट करें",
+        post1_title: "परीक्षाओं से पहले चिंता महसूस हो रही है 😔",
+        post1_content: "क्या किसी के पास परीक्षा तनाव कम करने के सुझाव हैं? मैं हर परीक्षा से पहले घबराता हूँ...",
+        post2_title: "आप प्रेरित कैसे रहते हैं?",
+        post2_content: "मैं अक्सर अच्छे से शुरू करता हूँ लेकिन बीच में उत्साह खो देता हूँ। आप लोगों के लिए क्या काम करता है?",
+        upvote_btn: "👍 वोट करें",
+        comment_btn: "💬 टिप्पणी",
+        top_contributors: "🏆 शीर्ष योगदानकर्ता",
+        all_rights: "सर्वाधिकार सुरक्षित।"
+      }
+    };
+
+    function updateLanguage(lang) {
+      document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-translate-placeholder');
+        if (translations[lang][key]) el.placeholder = translations[lang][key];
+      });
+      document.title = translations[lang]['title'];
+      localStorage.setItem('selectedLang', lang);
+    }
+
+    const savedLang = localStorage.getItem('selectedLang') || 'en';
+    document.getElementById('languageSelect').value = savedLang;
+    updateLanguage(savedLang);
+
+    document.getElementById('languageSelect').addEventListener('change', (e) => {
+      updateLanguage(e.target.value);
+    });
+
+    function addKarma(points) {
+      let karmaCount = document.getElementById("karmaCount");
+      let badge = document.getElementById("karmaBadge");
+      let newVal = parseInt(karmaCount.textContent) + points;
+      karmaCount.textContent = newVal;
+
+      const lang = document.getElementById('languageSelect').value;
+      if (newVal >= 200) badge.textContent = translations[lang]['gold_helper'];
+      else if (newVal >= 50) badge.textContent = translations[lang]['silver_supporter'];
+      else badge.textContent = translations[lang]['new_member'];
+    }
+
+    function addPost() {
+      let text = document.getElementById("newPostText").value.trim();
+      if (text === "") return;
+      let postSection = document.getElementById("postsSection");
+
+      let newCard = document.createElement("div");
+      newCard.classList.add("post-card");
+      const lang = document.getElementById('languageSelect').value;
+      newCard.innerHTML = `
+        <h3>🆕 ${translations[lang]['post_btn']}</h3>
+        <p>${text}</p>
+        <div class="vote-buttons">
+          <button onclick="addKarma(5)">${translations[lang]['upvote_btn']}</button>
+          <button onclick="addKarma(2)">${translations[lang]['comment_btn']}</button>
+        </div>
+      `;
+
+      postSection.prepend(newCard);
+      document.getElementById("newPostText").value = "";
+      addKarma(10);
+    }
+  </script>
+
+</body>
+</html>

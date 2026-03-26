@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Records - MindCare</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin: 20px;
+    }
+
+    .back-btn {
+      background: #1976d2;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .back-btn:hover {
+      background: #0d47a1;
+    }
+
+    h1 {
+      color: #0077b6;
+      font-size: 22px;
+    }
+
+    #clearBtn {
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-bottom: 10px;
+    }
+    #clearBtn:hover {
+      background: #c62828;
+    }
+
+    table {
+      width: 90%;
+      margin: 0 auto 40px auto;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    }
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #0077b6;
+      color: white;
+    }
+    tr:hover {
+      background: #f1f9ff;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      padding: 15px 0;
+      margin-top: auto;
+    }
+    footer a {
+      color: #1976d2;
+      text-decoration: none;
+      margin: 0 6px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .button-container {
+      width: 90%;
+      margin: 0 auto 10px auto;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="adminpanel.html" class="back-btn">⬅ Back to Admin Panel</a>
+    <h1>📅 Booking Records</h1>
+  </header>
+
+  <div class="button-container">
+    <button id="clearBtn" onclick="clearBookings()">🗑 Clear All Bookings</button>
+  </div>
+
+  <table id="bookingTable">
+    <tr>
+      <th>Name</th>
+      <th>Date</th>
+      <th>Time Slot</th>
+      <th>Mode</th>
+      <th>Booked At</th>
+    </tr>
+  </table>
+
+  <footer>
+    &copy; 2025 Guardians of Clipboard. All rights reserved.
+  </footer>
+
+  <script>
+    const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+    const bookingTable = document.getElementById("bookingTable");
+    const clearBtn = document.getElementById("clearBtn");
+
+    // Populate table
+    bookings.forEach(entry => {
+      let row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${entry.name}</td>
+        <td>${entry.date}</td>
+        <td>${entry.slot}</td>
+        <td>${entry.mode}</td>
+        <td>${entry.time}</td>
+      `;
+      bookingTable.appendChild(row);
+    });
+
+    // Hide clear button if no bookings
+    if (bookings.length === 0) clearBtn.style.display = "none";
+
+    function clearBookings() {
+      if (!confirm("Are you sure you want to clear all bookings?")) return;
+      localStorage.removeItem("bookings");
+      bookingTable.innerHTML = `
+        <tr>
+          <th>Name</th>
+          <th>Date</th>
+          <th>Time Slot</th>
+          <th>Mode</th>
+          <th>Booked At</th>
+        </tr>
+      `;
+      clearBtn.style.display = "none";
+      alert("All bookings have been cleared!");
+    }
+  </script>
+
+</body>
+</html>

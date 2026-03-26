@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title data-translate="title">Podcasts - MindCare</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f8; color: #333; line-height: 1.6; }
+    .top-bar { background-image: url('https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg'); background-size: cover; background-position: center; height: 220px; display: flex; justify-content: center; align-items: center; color: white; font-size: 28px; font-weight: bold; text-shadow: 2px 2px 6px rgba(0,0,0,0.7); border-bottom: 2px solid #ccc; position: relative; }
+    .home-btn { position: absolute; top: 15px; left: 20px; background-color: #1976d2; color: white !important; padding: 8px 16px; border-radius: 25px; font-weight: bold; font-size: 14px; text-decoration: none; transition: all 0.3s ease; }
+    .home-btn:hover { background-color: #0d47a1; box-shadow: 0 4px 12px rgba(25,118,210,0.4); transform: translateY(-2px); }
+    .lang-select { position: absolute; top: 15px; right: 20px; padding: 6px 12px; border-radius: 20px; border: 2px solid #1976d2; background: white; font-weight: bold; cursor: pointer; }
+    .hero { text-align: center; padding: 70px 20px; background: linear-gradient(135deg, #e3f2fd, #f8fbff); }
+    .hero h1 { font-size: 42px; color: #0d47a1; margin-bottom: 20px; }
+    .hero p { font-size: 18px; max-width: 700px; margin: 0 auto; color: #555; }
+    .resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; padding: 60px 30px; background-color: #fff; }
+    .resource-card { background: #f9f9f9; padding: 0 0 20px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: all 0.3s ease; text-align: center; overflow: hidden; }
+    .resource-card img { width: 100%; height: 150px; object-fit: cover; display: block; margin-bottom: 15px; }
+    .resource-card:hover { transform: translateY(-5px); box-shadow: 0 6px 18px rgba(0,119,182,0.2); }
+    .resource-card h3 { color: #0077b6; margin-bottom: 12px; }
+    .resource-card p { color: #555; margin-bottom: 15px; padding: 0 10px; }
+    .resource-card a { display: inline-block; text-decoration: none; background-color: #1976d2; color: white; padding: 10px 18px; border-radius: 25px; font-weight: bold; transition: all 0.3s ease; }
+    .resource-card a:hover { background-color: #0d47a1; box-shadow: 0 4px 12px rgba(25,118,210,0.4); }
+    footer { background-color: #ffffff; border-top: 1px solid #ddd; padding: 25px 40px; font-size: 14px; color: #555; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span data-translate="podcasts">PODCASTS</span>
+    <a href="FinalResources.html" class="home-btn" data-translate="resources_btn">🛠 Resources</a>
+    <select class="lang-select" id="languageSelect">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option>
+      <option value="ks">کشميري</option>
+    </select>
+  </div>
+
+  <section class="hero">
+    <h1 data-translate="hero_title">🎙 Inspiring Podcasts</h1>
+    <p data-translate="hero_text">Listen to stories, expert insights, and guided sessions designed to boost your mental health and motivation.</p>
+  </section>
+
+  <section class="resources">
+    <div class="resource-card">
+      <img src="https://images.pexels.com/photos/7580902/pexels-photo-7580902.jpeg" alt="Motivational stories">
+      <h3 data-translate="mental_title">Mental Health Management</h3>
+      <p data-translate="mental_text">Experts opinions on Mental health.</p>
+      <a href="https://open.spotify.com/episode/0yvkuJbNEyBoFztcisUZAT" data-translate="mental_btn">Listen</a>
+    </div>
+    <div class="resource-card">
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4" alt="Expert advice">
+      <h3 data-translate="expert_title">Expert Talks</h3>
+      <p data-translate="expert_text">Psychologists and counselors discuss stress, depression, and resilience.</p>
+      <a href="https://open.spotify.com/episode/5NHxqmANMGIuoPWDsAjqIq" data-translate="expert_btn">Listen</a>
+    </div>
+    <div class="resource-card">
+      <img src="https://images.pexels.com/photos/6878178/pexels-photo-6878178.jpeg" alt="Meditation podcast">
+      <h3 data-translate="guided_title">Guided Calm</h3>
+      <p data-translate="guided_text">Short guided meditations to relax and recharge your mind anytime.</p>
+      <a href="https://open.spotify.com/show/2TgKrUWpvI9ZobvVWt27AQ" data-translate="guided_btn">Listen</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>&copy; 2025 Guardians of Clipboard. <span data-translate="all_rights">All rights reserved.</span></div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Podcasts - MindCare",
+        podcasts: "PODCASTS",
+        resources_btn: "🛠 Resources",
+        hero_title: "🎙 Inspiring Podcasts",
+        hero_text: "Listen to stories, expert insights, and guided sessions designed to boost your mental health and motivation.",
+        mental_title: "Mental Health Management",
+        mental_text: "Experts opinions on Mental health.",
+        mental_btn: "Listen",
+        expert_title: "Expert Talks",
+        expert_text: "Psychologists and counselors discuss stress, depression, and resilience.",
+        expert_btn: "Listen",
+        guided_title: "Guided Calm",
+        guided_text: "Short guided meditations to relax and recharge your mind anytime.",
+        guided_btn: "Listen",
+        all_rights: "All rights reserved."
+      },
+      hi: {
+        title: "पॉडकास्ट - माइंडकेयर",
+        podcasts: "पॉडकास्ट",
+        resources_btn: "🛠 संसाधन",
+        hero_title: "🎙 प्रेरणादायक पॉडकास्ट",
+        hero_text: "कहानियाँ, विशेषज्ञ की अंतर्दृष्टि और मार्गदर्शित सत्र सुनें जो आपके मानसिक स्वास्थ्य और प्रेरणा को बढ़ाने के लिए डिज़ाइन किए गए हैं।",
+        mental_title: "मानसिक स्वास्थ्य प्रबंधन",
+        mental_text: "मानसिक स्वास्थ्य पर विशेषज्ञ की राय।",
+        mental_btn: "सुनें",
+        expert_title: "विशेषज्ञ वार्ता",
+        expert_text: "मनोवैज्ञानिक और परामर्शदाता तनाव, अवसाद और लचीलापन पर चर्चा करते हैं।",
+        expert_btn: "सुनें",
+        guided_title: "मार्गदर्शित शांति",
+        guided_text: "छोटे मार्गदर्शित ध्यान ताकि आप कभी भी आराम और मानसिक ताजगी प्राप्त कर सकें।",
+        guided_btn: "सुनें",
+        all_rights: "सर्वाधिकार सुरक्षित।"
+      },
+      mr: {
+        title: "पॉडकास्ट - मायंडकेअर",
+        podcasts: "पॉडकास्ट",
+        resources_btn: "🛠 संसाधने",
+        hero_title: "🎙 प्रेरणादायक पॉडकास्ट",
+        hero_text: "कथा, तज्ज्ञांचे अंतर्दृष्टी आणि मार्गदर्शित सत्र ऐका जे तुमच्या मानसिक आरोग्यास आणि प्रेरणेच्या वाढीसाठी डिझाइन केले आहेत.",
+        mental_title: "मानसिक आरोग्य व्यवस्थापन",
+        mental_text: "मानसिक आरोग्यावरील तज्ज्ञांचे मत.",
+        mental_btn: "ऐका",
+        expert_title: "तज्ज्ञांचे संभाषण",
+        expert_text: "मानसशास्त्रज्ञ आणि सल्लागार तणाव, नैराश्य आणि लवचिकतेवर चर्चा करतात.",
+        expert_btn: "ऐका",
+        guided_title: "मार्गदर्शित शांतता",
+        guided_text: "लहान मार्गदर्शित ध्यान जे तुमचा मनाला कधीही आराम आणि रिचार्ज मिळवून देते.",
+        guided_btn: "ऐका",
+        all_rights: "सर्व हक्क राखीव."
+      },
+      ks: {
+        title: "پوڈکاسٹ - مائنڈ کیئر",
+        podcasts: "پوڈکاسٹ",
+        resources_btn: "🛠 وسائل",
+        hero_title: "🎙 حوصلہ افزا پوڈکاسٹ",
+        hero_text: "کہانیاں، ماہر بصیرت، اور رہنمائی شدہ سیشن سنیں جو آپ کی ذہنی صحت اور حوصلہ افزائی کو بڑھانے کے لیے ڈیزائن کیے گئے ہیں۔",
+        mental_title: "ذہنی صحت کا انتظام",
+        mental_text: "ذہنی صحت پر ماہرین کی رائے۔",
+        mental_btn: "سنیں",
+        expert_title: "ماہرین کی گفتگو",
+        expert_text: "ماہر نفسیات اور مشیر دباؤ، افسردگی اور لچک پر بات کرتے ہیں۔",
+        expert_btn: "سنیں",
+        guided_title: "رہنمائی شدہ سکون",
+        guided_text: "چھوٹے رہنمائی شدہ مراقبے تاکہ آپ کبھی بھی آرام اور دماغ کو ریچارج کر سکیں۔",
+        guided_btn: "سنیں",
+        all_rights: "تمام حقوق محفوظ ہیں۔"
+      }
+    };
+
+    function updateLanguage(lang) {
+      document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      document.title = translations[lang]['title'];
+    }
+
+    const savedLang = localStorage.getItem('selectedLang') || 'en';
+    document.getElementById('languageSelect').value = savedLang;
+    updateLanguage(savedLang);
+
+    document.getElementById('languageSelect').addEventListener('change', function() {
+      const lang = this.value;
+      localStorage.setItem('selectedLang', lang);
+      updateLanguage(lang);
+    });
+  </script>
+
+</body>
+</html>

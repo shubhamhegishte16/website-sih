@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - MindCare</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e3f2fd, #f8fbff); color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+    .top-bar { background-color: #1976d2; color: white; padding: 18px; font-size: 22px; font-weight: bold; text-align: center; position: relative; }
+    .home-btn { position: absolute; top: 12px; left: 20px; background-color: white; color: #1976d2 !important; padding: 6px 14px; border-radius: 25px; font-weight: bold; font-size: 14px; text-decoration: none; transition: all 0.3s ease; }
+    .home-btn:hover { background-color: #e3f2fd; transform: translateY(-2px); }
+    .lang-select { position: absolute; top: 12px; right: 20px; padding: 6px 12px; border-radius: 20px; border: 2px solid #1976d2; background: white; font-weight: bold; cursor: pointer; }
+
+    .login-container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 30px; }
+    .login-box { background: white; padding: 40px 35px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); max-width: 400px; width: 100%; text-align: center; }
+    .login-box h2 { margin-bottom: 25px; color: #0d47a1; }
+    .login-box input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; transition: border-color 0.3s; }
+    .login-box input:focus { border-color: #1976d2; outline: none; }
+    .login-btn { background-color: #1976d2; color: white; border: none; padding: 12px 24px; width: 100%; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; margin-top: 10px; }
+    .login-btn:hover { background-color: #0d47a1; box-shadow: 0 4px 12px rgba(25,118,210,0.3); transform: translateY(-2px); }
+    .btn-admin { background-color: #d32f2f; }
+    .btn-admin:hover { background-color: #b71c1c; }
+
+    .signup-link { margin-top: 22px; font-size: 16px; color: #333; }
+    .signup-link a { color: #1976d2; font-weight: bold; text-decoration: none; }
+    .signup-link a:hover { text-decoration: underline; color: #0a2a6b; }
+
+    footer { background-color: #ffffff; border-top: 1px solid #ddd; padding: 20px 40px; font-size: 14px; color: #555; text-align: center; }
+    footer a { color: #0077b6; text-decoration: none; margin: 0 10px; transition: color 0.3s; }
+    footer a:hover { text-decoration: underline; color: #005f91; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>LOGIN</span>
+<a href="FinalHomePage.HTML" class="home-btn">🏠 Home</a>
+    <select class="lang-select" id="languageSelect">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option>
+      <option value="ks">کشميري</option>
+    </select>
+  </div>
+
+  <div class="login-container">
+    <div class="login-box">
+      <h2>Welcome Back</h2>
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+
+        <button type="button" class="login-btn" onclick="loginUser('home')">Login to Home</button>
+        <button type="button" class="login-btn btn-admin" onclick="loginUser('admin')">Login to Control Panel</button>
+      </form>
+
+      <div class="signup-link">
+        Don’t have an account? <a href="FinalSignup.html">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>&copy; 2025 Guardians of Clipboard. All rights reserved.</div>
+    <div>
+      <a href="https://jk.gov.in/jammukashmir/privacy-policy/">Privacy Policy</a>
+      <a href="https://jk.gov.in/jammukashmir/copyright-policy/">Terms of Use</a>
+      <a href="https://home.jk.gov.in/contactlist.html">Email</a>
+      <a href="https://jk.gov.in/jammukashmir/contact-us/">Contact Us</a>
+    </div>
+  </footer>
+
+  <script>
+    function loginUser(type) {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      if (!email || !password) { 
+        alert("Please enter valid credentials."); 
+        return; 
+      }
+
+      // Load existing logs
+      let logs = JSON.parse(localStorage.getItem("loginLogs")) || [];
+
+      // Admin Login (unchanged, but logged)
+      if (type === 'admin') {
+        if (email === "adminpanel@gmail.com" && password === "adminabc") {
+          localStorage.setItem("loggedInUser", email);
+
+          // Log admin login attempt
+          logs.push({ email: email, time: new Date().toLocaleString(), role: "admin" });
+          localStorage.setItem("loginLogs", JSON.stringify(logs));
+
+          window.location.href = "adminpanel.html";
+        } else {
+          alert("Access Denied: Only the admin can access the control panel.");
+        }
+        return;
+      }
+
+      // Normal User Login
+      const userData = JSON.parse(localStorage.getItem("userAccount"));
+      if (!userData) {
+        alert("No account found. Please sign up first.");
+        return;
+      }
+
+      if (userData.email === email && userData.password === password) {
+        localStorage.setItem("loggedInUser", JSON.stringify({ fullName: userData.fullName, email: userData.email }));
+
+        // Log user login attempt
+        logs.push({ email: email, time: new Date().toLocaleString(), role: "user" });
+        localStorage.setItem("loginLogs", JSON.stringify(logs));
+
+    window.location.href = "FinalHomePage.HTML";
+      } else {
+        alert("Invalid email or password.");
+      }
+    }
+  </script>
+
+</body>
+</html>

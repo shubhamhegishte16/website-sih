@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Issue - MindCare</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      padding: 16px 24px;
+      border-bottom: 1px solid #e0e0e0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .back-btn {
+      background: #1976d2;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .back-btn:hover {
+      background: #0d47a1;
+    }
+
+    header h1 {
+      color: #1976d2;
+      font-size: 22px;
+      margin: 0;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .report-form {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .report-form h2 {
+      color: #1976d2;
+      margin-bottom: 25px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    .report-form label {
+      display: block;
+      margin: 15px 0 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .report-form input,
+    .report-form textarea,
+    .report-form select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      box-sizing: border-box;
+    }
+    .report-form input:focus,
+    .report-form textarea:focus,
+    .report-form select:focus {
+      border-color: #1976d2;
+      box-shadow: 0 0 6px rgba(25, 118, 210, 0.2);
+      outline: none;
+    }
+
+    .report-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .report-form button {
+      margin-top: 25px;
+      background: #1976d2;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .report-form button:hover {
+      background: #0d47a1;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      padding: 15px 0;
+      margin-top: auto;
+      background: #fff;
+      border-top: 1px solid #e0e0e0;
+    }
+    footer a {
+      color: #1976d2;
+      text-decoration: none;
+      margin: 0 6px;
+      font-weight: 500;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      .report-form {
+        padding: 20px;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      main {
+        padding: 30px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+<a href="FinalHomePage.HTML" class="back-btn">⬅ Back to Home</a>
+    <h1>⚠️ Report an Issue</h1>
+  </header>
+
+  <main>
+    <div class="report-form">
+      <h2>Submit Your Report</h2>
+
+      <label for="userName">Your Name:</label>
+      <input type="text" id="userName" placeholder="Enter your name">
+
+      <label for="issueText">Complaint / Issue:</label>
+      <textarea id="issueText" placeholder="Write your issue here..."></textarea>
+
+      <label for="rating">Rate Severity:</label>
+      <select id="rating">
+        <option value="1">1 - Minor</option>
+        <option value="2">2</option>
+        <option value="3">3 - Moderate</option>
+        <option value="4">4</option>
+        <option value="5">5 - Critical</option>
+      </select>
+
+      <button onclick="submitReport()">Submit Report</button>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Guardians of Clipboard. All rights reserved.
+  </footer>
+
+  <script>
+    function submitReport() {
+      const userName = document.getElementById("userName").value.trim();
+      const issueText = document.getElementById("issueText").value.trim();
+      const rating = document.getElementById("rating").value;
+
+      if (!userName || !issueText) {
+        alert("Please fill out all fields!");
+        return;
+      }
+
+      const reports = JSON.parse(localStorage.getItem("reports")) || [];
+      const reportId = reports.length + 1;
+      const date = new Date().toLocaleString();
+
+      reports.push({
+        id: reportId,
+        user: userName,
+        issue: issueText,
+        rating: rating,
+        date: date
+      });
+
+      localStorage.setItem("reports", JSON.stringify(reports));
+
+      alert("Your report has been submitted!");
+      document.getElementById("userName").value = "";
+      document.getElementById("issueText").value = "";
+      document.getElementById("rating").value = "1";
+    }
+  </script>
+
+</body>
+</html>

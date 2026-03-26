@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - MindCare</title>
+  <style>
+    :root {
+      --primary: #0077b6;
+      --primary-dark: #005f91;
+      --accent: #1976d2;
+      --danger: #d32f2f;
+      --danger-dark: #b71c1c;
+      --bg: #f5f7fa;
+      --text: #333;
+      --card-bg: #fff;
+      --border: #e0e0e0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 240px;
+      height: 100vh;
+      background: var(--primary);
+      color: white;
+      padding: 25px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.12);
+    }
+    .sidebar h2 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 40px;
+      font-weight: 600;
+    }
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .sidebar a:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Main Section */
+    .main {
+      margin-left: 240px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 30px;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: var(--card-bg);
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .home-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .home-btn:hover {
+      background: #0d47a1;
+    }
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .admin-user {
+      font-weight: 500;
+      color: #444;
+    }
+    .logout-btn {
+      background: var(--danger);
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .logout-btn:hover {
+      background: var(--danger-dark);
+    }
+
+    /* Section Titles */
+    h2.section-title {
+      margin: 30px 0 15px;
+      font-size: 20px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 13px;
+      color: #666;
+    }
+    footer a {
+      color: var(--accent);
+      margin: 0 6px;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>⚙️ Admin</h2>
+    <a href="adminbooking.html">📅 Appointments</a>
+    <a href="adminlogbook.html">📄 Login Logs</a>
+    <a href="adminreport.html">⚠️ Reports</a>
+    <a href="FinalLogin.html" onclick="logoutUser()">🔑 Logout</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <header>
+      <div class="logo">
+            💙 Admin Panel
+      </div>
+      <div class="admin-actions">
+        <span class="admin-user" id="adminUser">Welcome, Admin</span>
+        <button class="logout-btn" onclick="logoutUser()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <h2 class="section-title">Admin Dashboard</h2>
+    <div class="cards">
+      <div class="card" onclick="window.location.href='adminbooking.html'">
+        <h3>📅 Appointments</h3>
+        <p>View and manage scheduled sessions</p>
+      </div>
+      <div class="card" onclick="window.location.href='adminlogbook.html'">
+        <h3>📄 Login Logs</h3>
+        <p>View all login entries</p>
+      </div>
+      <div class="card" onclick="window.location.href='adminreport.html'">
+        <h3>⚠️ Reports</h3>
+        <p>Review and resolve flagged reports</p>
+      </div>
+      
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div>&copy; 2025 Guardians of Clipboard. All rights reserved.</div>
+      <div>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Terms of Use</a> | 
+        <a href="#">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Show logged-in user
+    const user = localStorage.getItem("loggedInUser");
+    if (user) {
+      document.getElementById("adminUser").textContent = "Logged in as: " + user;
+    } else {
+      window.location.href = "FinalLogin.html";
+    }
+
+    // Logout
+    function logoutUser() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "FinalLogin.html";
+    }
+  </script>
+
+</body>
+</html>

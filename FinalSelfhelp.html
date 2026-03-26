@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title data-translate="title">Self-Help Tools - MindCare</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f8; color: #333; line-height: 1.6; }
+    .top-bar { background-image: url('https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg'); background-size: cover; background-position: center; height: 220px; display: flex; justify-content: center; align-items: center; color: white; font-size: 28px; font-weight: bold; text-shadow: 2px 2px 6px rgba(0,0,0,0.7); border-bottom: 2px solid #ccc; position: relative; }
+    .home-btn { position: absolute; top: 15px; left: 20px; background-color: #1976d2; color: white !important; padding: 8px 16px; border-radius: 25px; font-weight: bold; font-size: 14px; text-decoration: none; transition: all 0.3s ease; }
+    .home-btn:hover { background-color: #0d47a1; box-shadow: 0 4px 12px rgba(25,118,210,0.4); transform: translateY(-2px); }
+    .lang-select { position: absolute; top: 15px; right: 20px; padding: 6px 12px; border-radius: 20px; border: 2px solid #1976d2; background: white; font-weight: bold; cursor: pointer; }
+    .hero { text-align: center; padding: 70px 20px; background: linear-gradient(135deg, #e3f2fd, #f8fbff); }
+    .hero h1 { font-size: 42px; color: #0d47a1; margin-bottom: 20px; }
+    .hero p { font-size: 18px; max-width: 700px; margin: 0 auto; color: #555; }
+    .resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; padding: 60px 30px; background-color: #fff; }
+    .resource-card { background: #f9f9f9; padding: 0 0 20px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: all 0.3s ease; text-align: center; overflow: hidden; }
+    .resource-card img { width: 100%; height: 150px; object-fit: cover; display: block; margin-bottom: 15px; }
+    .resource-card:hover { transform: translateY(-5px); box-shadow: 0 6px 18px rgba(0,119,182,0.2); }
+    .resource-card h3 { color: #0077b6; margin-bottom: 12px; }
+    .resource-card p { color: #555; margin-bottom: 15px; padding: 0 10px; }
+    .resource-card a { display: inline-block; text-decoration: none; background-color: #1976d2; color: white; padding: 10px 18px; border-radius: 25px; font-weight: bold; transition: all 0.3s ease; }
+    .resource-card a:hover { background-color: #0d47a1; box-shadow: 0 4px 12px rgba(25,118,210,0.4); }
+    footer { background-color: #ffffff; border-top: 1px solid #ddd; padding: 25px 40px; font-size: 14px; color: #555; text-align: center; }
+    @media (max-width: 768px) { .hero h1 { font-size: 32px; } .hero p { font-size: 16px; } .top-bar { font-size: 20px; height: auto; } .home-btn { top: 10px; left: 10px; padding: 6px 12px; font-size: 12px; } }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span data-translate="selfhelp_title">SELF-HELP TOOLS</span>
+    <a href="FinalResources.html" class="home-btn" data-translate="resources_btn">🛠 Resources</a>
+    <select class="lang-select" id="languageSelect">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="mr">मराठी</option>
+      <option value="ks">کشميري</option>
+    </select>
+  </div>
+
+  <section class="hero">
+    <h1 data-translate="hero_title">🛠 Practical Self-Help Tools</h1>
+    <p data-translate="hero_text">Explore worksheets, exercises, and daily trackers that empower you to build resilience and practice self-care.</p>
+  </section>
+
+  <section class="resources">
+    <div class="resource-card">
+      <img src="https://images.pexels.com/photos/3831849/pexels-photo-3831849.jpeg" alt="Gratitude journal">
+      <h3 data-translate="gratitude_title">Gratitude Journal</h3>
+      <p data-translate="gratitude_text">Track things you’re grateful for to boost positivity and mental health.</p>
+      <a href="https://mindowl.org/examples-of-gratitude-journal-entries/" data-translate="gratitude_btn">Explore</a>
+    </div>
+    <div class="resource-card">
+      <img src="https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg" alt="Mood tracker">
+      <h3 data-translate="mood_title">Mood Tracker</h3>
+      <p data-translate="mood_text">Record daily emotions and reflect on patterns in your well-being.</p>
+      <a href="https://www.template.net/edit-online/490134/mood-tracker-journal?utm_source=chatgpt.com" data-translate="mood_btn">Download</a>
+    </div>
+    <div class="resource-card">
+      <img src="https://images.pexels.com/photos/4148794/pexels-photo-4148794.jpeg" alt="Breathing exercises">
+      <h3 data-translate="breathing_title">Breathing Exercises</h3>
+      <p data-translate="breathing_text">Simple guided breathing tools to calm your mind instantly.</p>
+      <a href="https://open.spotify.com/playlist/2xL5DkfVtqFzPJM8eWSQSO" data-translate="breathing_btn">Listen</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>&copy; 2025 Guardians of Clipboard. <span data-translate="all_rights">All rights reserved.</span></div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Self-Help Tools - MindCare",
+        selfhelp_title: "SELF-HELP TOOLS",
+        resources_btn: "🛠 Resources",
+        hero_title: "🛠 Practical Self-Help Tools",
+        hero_text: "Explore worksheets, exercises, and daily trackers that empower you to build resilience and practice self-care.",
+        gratitude_title: "Gratitude Journal",
+        gratitude_text: "Track things you’re grateful for to boost positivity and mental health.",
+        gratitude_btn: "Explore",
+        mood_title: "Mood Tracker",
+        mood_text: "Record daily emotions and reflect on patterns in your well-being.",
+        mood_btn: "Download",
+        breathing_title: "Breathing Exercises",
+        breathing_text: "Simple guided breathing tools to calm your mind instantly.",
+        breathing_btn: "Listen",
+        all_rights: "All rights reserved."
+      },
+      hi: {
+        title: "स्व-सहायता उपकरण - माइंडकेयर",
+        selfhelp_title: "स्व-सहायता उपकरण",
+        resources_btn: "🛠 संसाधन",
+        hero_title: "🛠 व्यावहारिक स्व-सहायता उपकरण",
+        hero_text: "वर्कशीट, अभ्यास और दैनिक ट्रैकर्स का पता लगाएँ जो आपको लचीलापन बनाने और आत्म-देखभाल का अभ्यास करने में सक्षम बनाते हैं।",
+        gratitude_title: "कृतज्ञता जर्नल",
+        gratitude_text: "सकारात्मकता और मानसिक स्वास्थ्य बढ़ाने के लिए उन चीज़ों को ट्रैक करें जिनके लिए आप आभारी हैं।",
+        gratitude_btn: "खोजें",
+        mood_title: "मूड ट्रैकर",
+        mood_text: "दैनिक भावनाओं को रिकॉर्ड करें और अपने कल्याण में पैटर्न पर विचार करें।",
+        mood_btn: "डाउनलोड",
+        breathing_title: "सांस लेने के अभ्यास",
+        breathing_text: "मन को तुरंत शांत करने के लिए सरल मार्गदर्शित साँस लेने के उपकरण।",
+        breathing_btn: "सुनें",
+        all_rights: "सर्वाधिकार सुरक्षित।"
+      },
+      mr: {
+        title: "सेल्फ-हेल्प टूल्स - मायंडकेअर",
+        selfhelp_title: "सेल्फ-हेल्प टूल्स",
+        resources_btn: "🛠 संसाधने",
+        hero_title: "🛠 व्यावहारिक सेल्फ-हेल्प टूल्स",
+        hero_text: "वर्कशीट, व्यायाम आणि दैनंदिन ट्रॅकर्स शोधा जे आपल्याला लवचिकता निर्माण करण्यास आणि स्वत: ची काळजी घेण्यास सक्षम करतात.",
+        gratitude_title: "कृतज्ञता जर्नल",
+        gratitude_text: "सकारात्मकता आणि मानसिक आरोग्य वाढवण्यासाठी आपण आभारी असलेल्या गोष्टी ट्रॅक करा.",
+        gratitude_btn: "एक्सप्लोर",
+        mood_title: "मूड ट्रॅकर",
+        mood_text: "दैनंदिन भावना नोंदवा आणि आपल्याच्या कल्याणातील नमुने पहा.",
+        mood_btn: "डाऊनलोड",
+        breathing_title: "श्वासोच्छ्वासाचे व्यायाम",
+        breathing_text: "आपले मन तात्काळ शांत करण्यासाठी साधे मार्गदर्शित श्वासोच्छ्वासाचे साधने.",
+        breathing_btn: "ऐका",
+        all_rights: "सर्व हक्क राखीव."
+      },
+      ks: {
+        title: "سیلف ہیلپ ٹولز - مائنڈ کیئر",
+        selfhelp_title: "سیلف ہیلپ ٹولز",
+        resources_btn: "🛠 وسائل",
+        hero_title: "🛠 عملی سیلف ہیلپ ٹولز",
+        hero_text: "ورک شیٹس، مشقیں اور روزانہ کے ٹریکر دریافت کریں جو آپ کو لچک پیدا کرنے اور خود کی دیکھ بھال کرنے کے قابل بناتے ہیں۔",
+        gratitude_title: "شکریہ جرنل",
+        gratitude_text: "مثبتیت اور ذہنی صحت بڑھانے کے لیے ان چیزوں کو ٹریک کریں جن کے لیے آپ شکر گزار ہیں۔",
+        gratitude_btn: "دریافت کریں",
+        mood_title: "موڈ ٹریکر",
+        mood_text: "روزانہ کی جذبات کو ریکارڈ کریں اور اپنی فلاح و بہبود میں پیٹرن پر غور کریں۔",
+        mood_btn: "ڈاؤن لوڈ کریں",
+        breathing_title: "سانس کی مشقیں",
+        breathing_text: "اپنے ذہن کو فوراً پرسکون کرنے کے لیے آسان رہنمائی شدہ سانس کے آلات۔",
+        breathing_btn: "سنیں",
+        all_rights: "تمام حقوق محفوظ ہیں۔"
+      }
+    };
+
+    function updateLanguage(lang) {
+      document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if(translations[lang][key]) el.innerHTML = translations[lang][key];
+      });
+      if(translations[lang]['title']) document.title = translations[lang]['title'];
+    }
+
+    const savedLang = localStorage.getItem('selectedLang') || 'en';
+    document.getElementById('languageSelect').value = savedLang;
+    updateLanguage(savedLang);
+
+    document.getElementById('languageSelect').addEventListener('change', function() {
+      const lang = this.value;
+      localStorage.setItem('selectedLang', lang);
+      updateLanguage(lang);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MindCare - Home</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(to bottom, #e0f2ff, #f0f8ff);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  background-color: white;
+  color: #003366;
+  height: 65px;
+  border-bottom: 1px solid #e6eaf0;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+.logo span:first-child { font-size: 1.8rem; color: #0066cc; }
+.nav-links {
+  display: flex;
+  gap: 25px;
+  flex-grow: 1;
+  justify-content: center;
+}
+.nav-links a {
+  color: #003366;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+.nav-links a:hover { color: #0066cc; }
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+.btn-login, .btn-signup {
+  border-radius: 25px;
+  padding: 6px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  border: 2px solid #0066cc;
+  background: transparent;
+  color: #0066cc;
+  transition: background-color 0.3s, color 0.3s;
+}
+.btn-login:hover, .btn-signup:hover {
+  background-color: #0066cc;
+  color: white;
+}
+.btn-signup { background: #0066cc; color: white; }
+.btn-signup:hover { background: #004c99; }
+#langSelector {
+  border-radius: 25px;
+  padding: 6px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 2px solid #0066cc;
+  background-color: #0066cc;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+#langSelector:hover { background-color: #004c99; }
+.profile-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #003366;
+}
+.profile-avatar {
+  background-color: #0066cc;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Main */
+main {
+  max-width: 1100px;
+  margin: 30px auto 60px;
+  padding: 0 20px;
+  flex-grow: 1;
+}
+.welcome-section {
+  background: white;
+  border-radius: 8px;
+  padding: 40px 30px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+  text-align: center;
+}
+.welcome-section h1 {
+  color: #003366;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 2.4rem;
+}
+.welcome-section p {
+  font-size: 1.05rem;
+  color: #444;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.features {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.feature-card {
+  background: white;
+  border-radius: 8px;
+  padding: 25px 20px;
+  width: 250px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #0066cc;
+}
+.feature-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #003366;
+}
+.feature-desc { font-size: 0.95rem; color: #555; }
+
+/* Extra info */
+.extra-info { margin-top: 50px; }
+.section-block {
+  background: white;
+  border-radius: 8px;
+  padding: 40px 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 35px;
+}
+.section-block h2 { color: #003366; text-align: center; margin-bottom: 25px; font-size: 1.9rem; }
+.articles, .stats-grid { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+.article-card, .stat-card {
+  background: #f9fbfd;
+  border: 1px solid #e0e6ed;
+  border-radius: 8px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.article-card:hover, .stat-card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+.article-card h3, .stat-card h3 { font-size: 1.2rem; color: #0066cc; margin-bottom: 10px; }
+.article-card p, .stat-card p { color: #555; font-size: 0.95rem; line-height: 1.6; }
+.stats-grid { margin-top: 20px; }
+
+/* Footer */
+footer {
+  background-color: white;
+  border-top: 1px solid #e6eaf0;
+  color: #444;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 0.9rem;
+}
+
+@media (max-width:650px){
+  .features, .articles, .stats-grid{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><span>💙</span><span data-translate="logoText">MindCare</span></div>
+  <nav class="nav-links">
+    <a href="aisupport.html" data-translate="navAISupport">AI Support</a>
+    <a href="FinalBooking.html" data-translate="navBook">Book Appointment</a>
+    <a href="FinalResources.html" data-translate="navResources">Resources</a>
+    <a href="FinalPeerForum.html" data-translate="navPeerForum">Peer Forum</a>
+  </nav>
+  <div class="user-section" id="userSection"></div>
+</header>
+
+<main>
+<section class="welcome-section">
+  <h1 data-translate="welcomeTitle">Your Safe Space for</h1>
+  <p style="font-weight:600; color:#0066cc; font-size:1.3rem;" data-translate="welcomeSubTitle">Mental Wellness</p>
+  <p data-translate="welcomeDesc">A comprehensive digital mental health platform designed for students and communities. Get support, explore resources, and connect with peers in a safe environment.</p>
+</section>
+
+<section class="features">
+  <article class="feature-card">
+    <div class="feature-icon">📚</div>
+    <h2 class="feature-title" data-translate="featureResources">Extensive Resources</h2>
+    <p class="feature-desc" data-translate="featureResourcesDesc">Access 20+ articles, guides, and support materials tailored for your mental wellness.</p>
+  </article>
+  <article class="feature-card">
+    <div class="feature-icon">🩺</div>
+    <h2 class="feature-title" data-translate="featureDoctors">Trusted Doctors</h2>
+    <p class="feature-desc" data-translate="featureDoctorsDesc">Connect with verified mental health professionals for personalized care.</p>
+  </article>
+  <article class="feature-card">
+    <div class="feature-icon">📅</div>
+    <h2 class="feature-title" data-translate="featureBooking">Easy Booking</h2>
+    <p class="feature-desc" data-translate="featureBookingDesc">Schedule appointments seamlessly and manage your mental health journey.</p>
+  </article>
+  <article class="feature-card">
+    <div class="feature-icon">🤝</div>
+    <h2 class="feature-title" data-translate="featurePeer">Peer Support</h2>
+    <p class="feature-desc" data-translate="featurePeerDesc">Join our forum to share experiences and receive support in a safe space.</p>
+  </article>
+</section>
+
+<section class="extra-info">
+  <div class="section-block">
+    <h2 data-translate="articlesHeading">Featured Mental Health Articles</h2>
+    <div class="articles">
+      <div class="article-card">
+        <h3 data-translate="article1Title">Managing Stress in Daily Life</h3>
+        <p data-translate="article1Desc">Discover effective techniques like deep breathing, journaling, and mindfulness to reduce stress.</p>
+      </div>
+      <div class="article-card">
+        <h3 data-translate="article2Title">Breaking the Stigma</h3>
+        <p data-translate="article2Desc">Learn why seeking help for mental health is as important as physical care — and how to normalize conversations.</p>
+      </div>
+      <div class="article-card">
+        <h3 data-translate="article3Title">Sleep and Mental Health</h3>
+        <p data-translate="article3Desc">Good sleep improves resilience and focus. Explore healthy habits for better rest and mood balance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h2 data-translate="didYouKnow">Did You Know?</h2>
+    <p style="text-align:center; font-size:1rem; color:#444; max-width:800px; margin:0 auto 25px;" data-translate="didYouKnowDesc">
+      🌍 According to WHO, <strong>1 in every 8 people</strong> live with a mental disorder.<br>
+      In India, <strong>14% of the population</strong> requires mental health support — but less than 30% receive care.
+    </p>
+    <div class="stats-grid">
+      <div class="stat-card"><h3 data-translate="statDepression">🧠 Depression</h3><p data-translate="statDepressionDesc">Over <strong>5% of adults</strong> worldwide live with depression, one of the most common conditions.</p></div>
+      <div class="stat-card"><h3 data-translate="statAnxiety">😟 Anxiety</h3><p data-translate="statAnxietyDesc">Anxiety disorders affect more than <strong>300 million people</strong> globally, often starting early in life.</p></div>
+      <div class="stat-card"><h3 data-translate="statSupport">👥 Support</h3><p data-translate="statSupportDesc">Strong peer and family support makes people <strong>40% more likely</strong> to recover faster.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+<div style="display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto;">
+<span>&copy; 2025 Guardians of Clipboard. All rights reserved.</span>
+<div><a href="FinalReport.html" style="color:#0066cc; text-decoration:none; font-weight:600;" data-translate="footerReport">Report</a></div>
+</div>
+</footer>
+
+<script>
+// Full translations for all new elements
+const translations={
+en:{logoText:"MindCare", navAISupport:"AI Support", navBook:"Book Appointment", navResources:"Resources", navPeerForum:"Peer Forum", welcomeTitle:"Your Safe Space for", welcomeSubTitle:"Mental Wellness", welcomeDesc:"A comprehensive digital mental health platform designed for students and communities. Get support, explore resources, and connect with peers in a safe environment.", featureResources:"Extensive Resources", featureResourcesDesc:"Access 20+ articles, guides, and support materials tailored for your mental wellness.", featureDoctors:"Trusted Doctors", featureDoctorsDesc:"Connect with verified mental health professionals for personalized care.", featureBooking:"Easy Booking", featureBookingDesc:"Schedule appointments seamlessly and manage your mental health journey.", featurePeer:"Peer Support", featurePeerDesc:"Join our forum to share experiences and receive support in a safe space.", footerReport:"Report", articlesHeading:"Featured Mental Health Articles", article1Title:"Managing Stress in Daily Life", article1Desc:"Discover effective techniques like deep breathing, journaling, and mindfulness to reduce stress.", article2Title:"Breaking the Stigma", article2Desc:"Learn why seeking help for mental health is as important as physical care — and how to normalize conversations.", article3Title:"Sleep and Mental Health", article3Desc:"Good sleep improves resilience and focus. Explore healthy habits for better rest and mood balance.", didYouKnow:"Did You Know?", didYouKnowDesc:"🌍 According to WHO, 1 in every 8 people live with a mental disorder.<br>In India, 14% of the population requires mental health support — but less than 30% receive care.", statDepression:"🧠 Depression", statDepressionDesc:"Over 5% of adults worldwide live with depression, one of the most common conditions.", statAnxiety:"😟 Anxiety", statAnxietyDesc:"Anxiety disorders affect more than 300 million people globally, often starting early in life.", statSupport:"👥 Support", statSupportDesc:"Strong peer and family support makes people 40% more likely to recover faster."},
+hi:{logoText:"माइंडकेयर", navAISupport:"एआई सहायता", navBook:"अपॉइंटमेंट बुक करें", navResources:"संसाधन", navPeerForum:"सहकर्मी मंच", welcomeTitle:"आपकी सुरक्षित जगह", welcomeSubTitle:"मानसिक स्वास्थ्य", welcomeDesc:"छात्रों और समुदायों के लिए डिज़ाइन किया गया एक व्यापक डिजिटल मानसिक स्वास्थ्य प्लेटफ़ॉर्म। सहायता प्राप्त करें, संसाधनों का अन्वेषण करें, और सुरक्षित स्थान में सहकर्मियों से जुड़ें।", featureResources:"व्यापक संसाधन", featureResourcesDesc:"आपके मानसिक स्वास्थ्य के लिए 20+ लेख, मार्गदर्शिकाएँ और समर्थन सामग्री तक पहुँच।", featureDoctors:"विश्वसनीय चिकित्सक", featureDoctorsDesc:"व्यक्तिगत देखभाल के लिए प्रमाणित मानसिक स्वास्थ्य पेशेवरों से जुड़ें।", featureBooking:"आसान बुकिंग", featureBookingDesc:"अपॉइंटमेंट को सहज रूप से शेड्यूल करें और अपने मानसिक स्वास्थ्य की यात्रा को प्रबंधित करें।", featurePeer:"सहकर्मी समर्थन", featurePeerDesc:"अनुभव साझा करने और सुरक्षित स्थान में समर्थन प्राप्त करने के लिए हमारे मंच में शामिल हों।", footerReport:"रिपोर्ट", articlesHeading:"प्रमुख मानसिक स्वास्थ्य लेख", article1Title:"दैनिक जीवन में तनाव का प्रबंधन", article1Desc:"तनाव कम करने के लिए गहरी साँस, जर्नलिंग और माइंडफुलनेस जैसी प्रभावी तकनीकों का पता लगाएँ।", article2Title:"कलंक तोड़ना", article2Desc:"सिखें कि मानसिक स्वास्थ्य के लिए मदद लेना शारीरिक देखभाल जितना महत्वपूर्ण क्यों है — और बातचीत को सामान्य कैसे बनाएं।", article3Title:"नींद और मानसिक स्वास्थ्य", article3Desc:"अच्छी नींद लचीलापन और फोकस बढ़ाती है। बेहतर आराम और मूड संतुलन के लिए स्वस्थ आदतों का अन्वेषण करें।", didYouKnow:"क्या आप जानते हैं?", didYouKnowDesc:"🌍 WHO के अनुसार, हर 8 में से 1 व्यक्ति मानसिक विकार से पीड़ित है।<br>भारत में, 14% जनसंख्या को मानसिक स्वास्थ्य सहायता की आवश्यकता है — लेकिन 30% से कम को देखभाल मिलती है।", statDepression:"🧠 डिप्रेशन", statDepressionDesc:"विश्व स्तर पर 5% से अधिक वयस्क डिप्रेशन से पीड़ित हैं, जो सबसे सामान्य स्थितियों में से एक है।", statAnxiety:"😟 चिंता", statAnxietyDesc:"चिंता विकार 300 मिलियन से अधिक लोगों को प्रभावित करते हैं, अक्सर जीवन की शुरुआत में।", statSupport:"👥 समर्थन", statSupportDesc:"मजबूत सहकर्मी और पारिवारिक समर्थन लोगों को 40% अधिक तेजी से ठीक होने में मदद करता है।"},
+mr:{logoText:"माइंडकेअर", navAISupport:"एआय सहाय्य", navBook:"अपॉइंटमेंट बुक करा", navResources:"साधने", navPeerForum:"सहकारी मंच", welcomeTitle:"आपली सुरक्षित जागा", welcomeSubTitle:"मानसिक स्वास्थ्य", welcomeDesc:"विद्यार्थ्यांसाठी आणि समुदायांसाठी तयार केलेले एक व्यापक डिजिटल मानसिक आरोग्य प्लॅटफॉर्म. मदत मिळवा, साधने एक्सप्लोर करा, आणि सुरक्षित वातावरणात सहकाऱ्यांशी संपर्क साधा.", featureResources:"व्यापक साधने", featureResourcesDesc:"आपल्या मानसिक स्वास्थ्यासाठी 20+ लेख, मार्गदर्शक आणि समर्थन सामग्री मिळवा.", featureDoctors:"विश्वसनीय डॉक्टर", featureDoctorsDesc:"वैयक्तिक काळजीसाठी प्रमाणित मानसिक आरोग्य व्यावसायिकांशी संपर्क करा.", featureBooking:"सुलभ बुकिंग", featureBookingDesc:"अपॉइंटमेंट सहजपणे शेड्यूल करा आणि आपल्या मानसिक आरोग्य प्रवासाचे व्यवस्थापन करा.", featurePeer:"सहकारी समर्थन", featurePeerDesc:"अनुभव शेअर करण्यासाठी आणि सुरक्षित जागेत समर्थन मिळवण्यासाठी आमच्या मंचात सामील व्हा.", footerReport:"अहवाल", articlesHeading:"वैशिष्ट्यपूर्ण मानसिक आरोग्य लेख", article1Title:"दैनंदिन जीवनातील तणाव व्यवस्थापन", article1Desc:"तणाव कमी करण्यासाठी खोल श्वास, जर्नलिंग, आणि माइंडफुलनेस सारख्या प्रभावी तंत्रांचा शोध घ्या.", article2Title:"कलंक मोडणे", article2Desc:"मानसिक आरोग्यासाठी मदत घेणे शारीरिक काळजीइतकेच महत्त्वाचे का आहे हे शिका — आणि संभाषणे सामान्य कशी करायची ते जाणून घ्या.", article3Title:"झोप आणि मानसिक आरोग्य", article3Desc:"चांगली झोप लवचिकता आणि लक्ष केंद्रित करण्यास मदत करते. चांगल्या विश्रांती आणि मूड संतुलनासाठी निरोगी सवयी एक्सप्लोर करा.", didYouKnow:"आपणास माहीत आहे का?", didYouKnowDesc:"🌍 WHO नुसार, प्रत्येक 8 पैकी 1 व्यक्ती मानसिक विकारासह राहते. भारतात, 14% लोकसंख्येला मानसिक आरोग्य सहाय्याची आवश्यकता आहे — परंतु 30% पेक्षा कमी लोकांना काळजी मिळते.", statDepression:"🧠 डिप्रेशन", statDepressionDesc:"जगभरातील 5% पेक्षा जास्त प्रौढ डिप्रेशनसह जगतात, ही सर्वात सामान्य स्थितींपैकी एक आहे.", statAnxiety:"😟 चिंता", statAnxietyDesc:"चिंतेचे विकार 300 दशलक्षांहून अधिक लोकांना प्रभावित करतात, बहुतेक वेळा जीवनाच्या सुरुवातीस.", statSupport:"👥 समर्थन", statSupportDesc:"मजबूत सहकर्मी आणि कुटुंब समर्थन लोकांना 40% अधिक जलद बरे होण्यास मदत करते."},
+ks:{logoText:"مائنڈ کیئر", navAISupport:"اے آئی سپورٹ", navBook:"اپائنٹمنٹ بک کریں", navResources:"وسائل", navPeerForum:"پیئر فورم", welcomeTitle:"آپ کی محفوظ جگہ", welcomeSubTitle:"ذہنی صحت", welcomeDesc:"طلباء اور کمیونٹیوں کے لیے ڈیزائن کردہ ایک جامع ڈیجیٹل ذہنی صحت کا پلیٹ فارم۔ سپورٹ حاصل کریں، وسائل کو دریافت کریں، اور محفوظ ماحول میں ہم عمر سے جڑیں۔", featureResources:"وسیع وسائل", featureResourcesDesc:"آپ کی ذہنی صحت کے لیے 20+ مضامین، رہنما خطوط اور معاون مواد تک رسائی۔", featureDoctors:"قابل اعتماد ڈاکٹر", featureDoctorsDesc:"ذاتی دیکھ بھال کے لیے تصدیق شدہ ذہنی صحت کے پیشہ ور افراد سے رابطہ کریں۔", featureBooking:"آسان بکنگ", featureBookingDesc:"اپائنٹمنٹ کو آسانی سے شیڈول کریں اور اپنی ذہنی صحت کے سفر کو منظم کریں۔", featurePeer:"ہم عمر سپورٹ", featurePeerDesc:"تجربات شیئر کرنے اور محفوظ جگہ میں سپورٹ حاصل کرنے کے لیے ہمارے فورم میں شامل ہوں۔", footerReport:"رپورٹ", articlesHeading:"نمایاں ذہنی صحت کے مضامین", article1Title:"روزانہ کی زندگی میں تناؤ کا انتظام", article1Desc:"تناؤ کم کرنے کے لیے گہری سانسیں، جرنلنگ، اور ذہنی بیداری کی مؤثر تکنیکیں دریافت کریں۔", article2Title:"اسٹیگما کو توڑنا", article2Desc:"سیکھیں کہ ذہنی صحت کے لیے مدد طلب کرنا جسمانی دیکھ بھال جتنا اہم کیوں ہے — اور بات چیت کو معمول پر کیسے لایا جائے۔", article3Title:"نیند اور ذہنی صحت", article3Desc:"اچھی نیند مزاحمت اور توجہ کو بہتر بناتی ہے۔ بہتر آرام اور مزاج کے توازن کے لیے صحت مند عادات دریافت کریں۔", didYouKnow:"کیا آپ جانتے ہیں؟", didYouKnowDesc:"🌍 WHO کے مطابق، ہر 8 میں سے 1 شخص ذہنی عارضے کے ساتھ رہتا ہے۔ بھارت میں، 14٪ آبادی کو ذہنی صحت کی مدد کی ضرورت ہے — لیکن 30٪ سے کم کو دیکھ بھال ملتی ہے۔", statDepression:"🧠 ڈپریشن", statDepressionDesc:"دنیا بھر میں 5٪ سے زیادہ بالغ افراد ڈپریشن کے ساتھ رہتے ہیں، جو سب سے عام حالات میں سے ایک ہے۔", statAnxiety:"😟 اضطراب", statAnxietyDesc:"اضطراب کے اختلالات 300 ملین سے زیادہ افراد کو متاثر کرتے ہیں، اکثر زندگی کے شروع میں۔", statSupport:"👥 مدد", statSupportDesc:"مضبوط ہم عمر اور خاندانی مدد لوگوں کو 40٪ زیادہ تیزی سے صحتیاب ہونے میں مدد کرتی ہے۔"}
+};
+
+function translatePage(lang){
+  document.querySelectorAll('[data-translate]').forEach(el=>{
+    const key=el.getAttribute('data-translate');
+    if(translations[lang] && translations[lang][key]) el.innerHTML=translations[lang][key];
+  });
+}
+
+function getInitial(name){ return name ? name.charAt(0).toUpperCase() : ''; }
+
+function renderUserSection(){
+  const userSection=document.getElementById('userSection');
+  const loggedInUser=JSON.parse(localStorage.getItem('loggedInUser'));
+  if(loggedInUser && loggedInUser.fullName){
+    const firstName=loggedInUser.fullName.split(' ')[0];
+    const initial=getInitial(firstName);
+    userSection.innerHTML=`
+      <div class="profile-menu">
+        <div class="profile-avatar">${initial}</div>
+        <span>${firstName}</span>
+        <button class="btn-login" style="margin-left:10px; border:none; background:#d32f2f; color:white; padding:6px 12px; border-radius:20px; cursor:pointer;" onclick="logoutUser()">Logout</button>
+        <select class="btn-signup" id="langSelector">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="mr">मराठी</option>
+          <option value="ks">کٲشُر</option>
+        </select>
+      </div>`;
+  } else {
+    userSection.innerHTML=`
+      <button class="btn-login" onclick="location.href='FinalLogin.html'">Login</button>
+      <button class="btn-signup" onclick="location.href='FinalSignup.html'">Sign Up</button>
+      <select class="btn-signup" id="langSelector">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+        <option value="mr">मराठी</option>
+        <option value="ks">کٲشُر</option>
+      </select>`;
+  }
+  const selector=document.getElementById('langSelector');
+  selector.addEventListener('change',()=>translatePage(selector.value));
+  translatePage(selector.value);
+}
+
+function logoutUser(){ localStorage.removeItem('loggedInUser'); renderUserSection(); }
+
+renderUserSection();
+</script>
+
+</body>
+</html>

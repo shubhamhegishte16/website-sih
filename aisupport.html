@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Mental Health Support</title>
+<style>
+  /* Global Styles */
+  html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background: linear-gradient(135deg, #cce7ff 0%, #f0f9ff 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  body::before, body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    z-index: 0;
+  }
+
+  body::before {
+    width: 500px;
+    height: 500px;
+    background: #1976d2;
+    top: -150px;
+    left: -150px;
+  }
+
+  body::after {
+    width: 700px;
+    height: 700px;
+    background: #0d47a1;
+    bottom: -200px;
+    right: -200px;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Main container */
+  .container {
+    flex: 1 0 auto; /* Grow to push footer down */
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 30px 25px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .container:hover {
+    transform: translateY(-3px);
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    margin-bottom: 15px;
+  }
+
+  .header .icon {
+    font-size: 36px;
+  }
+
+  .header h1 {
+    font-size: 30px;
+    margin: 0;
+    font-weight: 700;
+    color: #1c1c1c;
+  }
+
+  .home-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background-color: #1976d2;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .home-btn:hover {
+    background-color: #0d47a1;
+    box-shadow: 0 4px 12px rgba(25,118,210,0.3);
+    transform: translateY(-2px);
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: #4a6d8a;
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* Features Section */
+  .features {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .feature-card {
+    background: #f0f8ff;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1 1 180px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+
+  .feature-card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #1976d2;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: #555;
+  }
+
+  /* Alert Box */
+  .alert-box {
+    background-color: #fff4f4;
+    border: 1px solid #f5c6cb;
+    color: #a11c1c;
+    padding: 18px 22px;
+    border-radius: 12px;
+    text-align: left;
+    margin-top: 30px;
+    font-size: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+
+  .alert-box strong {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  /* Stats Section */
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 40px 0;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background: #e3f2fd;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1 1 120px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  .stat-card h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #1976d2;
+  }
+
+  .stat-card p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #333;
+  }
+
+  /* Chatbot Container */
+  .chatbot-container {
+    margin: 40px 0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  }
+
+  /* Footer */
+  footer {
+    flex-shrink: 0; /* Sticky at bottom */
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    padding: 25px 40px;
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-left {
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .footer-links a {
+    color: #1976d2;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: #0d47a1;
+  }
+
+  @media (max-width: 768px) {
+    .header {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .home-btn {
+      position: static;
+      margin-top: 10px;
+    }
+
+    footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .features, .stats {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="icon">💙</div>
+      <h1>AI Mental Health Support</h1>
+  <a href="FinalHomePage.HTML" class="home-btn">🏠 Home</a>
+    </div>
+
+    <p class="subtitle">
+      Get immediate, confidential support and coping strategies. Available 24/7 for stress, anxiety, and emotional support.
+    </p>
+
+    <!-- Features Section -->
+    <div class="features">
+      <div class="feature-card">
+        <h3>24/7 Availability</h3>
+        <p>Support is available anytime you need guidance or coping strategies.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Confidential & Safe</h3>
+        <p>Your privacy is fully respected and your data is secure.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Easy to Use</h3>
+        <p>Simple interface that connects you directly to support tools.</p>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <strong>⚠ Important Safety Information</strong>
+      <p>
+        This AI provides support and coping strategies but is not a replacement for professional mental health care. 
+        If you're in crisis, please contact emergency services or call the crisis hotline: <strong>112</strong>
+      </p>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats">
+      <div class="stat-card">
+        <h2>1.2k+</h2>
+        <p>Accounts Created</p>
+      </div>
+      <div class="stat-card">
+        <h2>24/7</h2>
+        <p>Support Availability</p>
+      </div>
+      <div class="stat-card">
+        <h2>98%</h2>
+        <p>User Satisfaction</p>
+      </div>
+    </div>
+
+    <div class="chatbot-container">
+      <iframe 
+        src="https://www.jotform.com/agent/01996542f12876e1918729e2c643ede530a3"
+        width="100%"
+        height="700px"
+        frameborder="0"
+        style="border: none;">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Sticky Footer -->
+  <footer>
+    <div class="footer-left">
+      &copy; 2025 Guardians of Clipboard. All rights reserved.
+    </div>
+    <div class="footer-links">
+      <a href="https://jk.gov.in/jammukashmir/privacy-policy/">Privacy Policy</a>
+      <a href="https://jk.gov.in/jammukashmir/copyright-policy/">Terms of Use</a>
+      <a href="https://home.jk.gov.in/contactlist.html">Email</a>
+      <a href="https://jk.gov.in/jammukashmir/contact-us/">Contact Us</a>
+    </div>
+  </footer>
+
+</body>
+</html>
